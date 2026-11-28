@@ -1,4 +1,4 @@
-import {loadShareLogo} from './share-images.mjs';
+import {loadShareLogo} from './share-images.mjs?v=1.8.6';
 
 const cream = '#f3f0e7';
 const red = '#f38b86';

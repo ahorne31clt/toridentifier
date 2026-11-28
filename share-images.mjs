@@ -1,4 +1,4 @@
-const shareLogoUrl = new URL('./logo-lockup.jpg', import.meta.url).href;
+const shareLogoUrl = new URL('./logo-lockup-transparent.png?v=1.8.6', import.meta.url).href;
 
 export function loadImage(src) {
   if (!src) return Promise.resolve(null);

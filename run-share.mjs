@@ -1,5 +1,5 @@
 import {distanceRunStats, ratingRunStats} from './run-summary.mjs';
-import {loadImage, loadShareLogo} from './share-images.mjs';
+import {loadImage, loadShareLogo} from './share-images.mjs?v=1.8.6';
 const colors={all:'#e85b66',iconic:'#f2cd63',recent:'#82c7ff',rating:'#92dfab'};
 export function runShareText({mode,title,rounds,username}) {
   if(mode==='daily')throw new Error('Daily shares must use the spoiler-free Daily Challenge card.');

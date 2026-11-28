@@ -1,5 +1,9 @@
 # Tornado Guesser
 
+## v1.8.6 — Transparent share branding · November 28, 2026
+
+Bug fixes: Daily and run rundown cards use the original logo with its italic wordmark as an alpha-transparent PNG, removing the dark logo square. Link previews use the same asset. Gameplay, accounts, scores and the Cloudflare backend are unchanged.
+
 Select **Play game** from the mode menu, then click or tap the map to place a target where you think the tornado occurred. Rounds use photos and video stills of active tornadoes with a visible funnel or wedge. Use **Full photo** to view the uncropped image, **Reveal a hint** for a geographic clue and era, and **Include a date guess** to enter an optional date. After each guess, the game reveals the recorded location, date, official F or EF rating, distance in miles, and a letter grade with a short sound. For events with a verified NWS Damage Assessment Toolkit (DAT) match, the reveal draws the surveyed track and marks the nearest point to the guess. Date error is shown separately in days. Runs take five photos from the archive and prioritize photos the current browser has yet to score.
 
 Use the city search above the map to zoom to a U.S. city or town. A state name or abbreviation helps distinguish cities with the same name. The search index uses representative coordinates from the [2025 U.S. Census Gazetteer places and states files](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html).

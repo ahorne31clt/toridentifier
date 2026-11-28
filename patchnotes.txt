@@ -1,3 +1,8 @@
+v1.8.6 — November 28, 2026
+BUG FIXES
+- Share cards use a transparent PNG of the original tornado logo and italic wordmark, removing the dark rectangular background.
+- Daily, rundown and link-preview branding use the same transparent asset.
+
 v1.8.5 — November 27, 2026
 SURVEY DATA IMPROVEMENTS
 - Added official NWS archived line geometry for El Reno (2013) and Hackleburg–Phil Campbell (2011), with source-specific links.
