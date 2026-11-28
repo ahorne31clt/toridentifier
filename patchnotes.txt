@@ -1,3 +1,8 @@
+V1.8.7 — November 28, 2026
+Improvements
+- Player stats share cards in Account and Daily player history: lifetime Daily average, EF player rating, overall rank, days played and best Daily result.
+- Native image sharing where available, PNG download and copy fallback. Transparent original logo/wordmark; no round spoilers.
+
 v1.8.6 — November 28, 2026
 BUG FIXES
 - Share cards use a transparent PNG of the original tornado logo and italic wordmark, removing the dark rectangular background.

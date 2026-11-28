@@ -1,5 +1,9 @@
 # Tornado Guesser
 
+## v1.8.7 — Player stats sharing · November 28, 2026
+
+Share your Daily player stats from Account or Daily player history as a branded PNG or text. Uses existing player history data; no backend or database migration is needed.
+
 ## v1.8.6 — Transparent share branding · November 28, 2026
 
 Bug fixes: Daily and run rundown cards use the original logo with its italic wordmark as an alpha-transparent PNG, removing the dark logo square. Link previews use the same asset. Gameplay, accounts, scores and the Cloudflare backend are unchanged.

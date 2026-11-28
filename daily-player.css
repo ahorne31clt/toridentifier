@@ -41,3 +41,5 @@
  .daily-player-history .round-grade-badge { width: 17px; height: 21px; flex-basis: 17px; font-size: .6rem; }
  .daily-player-history .grades-unavailable { font-size: .62rem; }
 }
+
+.daily-player-share{margin:0 0 16px}#account-player-stats{margin-bottom:16px}.player-share-dialog:focus{outline:none}

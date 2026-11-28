@@ -1,6 +1,6 @@
 import {setupDailyReplay} from './daily-replay.mjs?v=1.8-replay1';
-import {setupDailyPlayer,playerCrown} from './daily-player.mjs?v=1.8.3';
-import {setupAccounts} from './accounts.mjs?v=1.8-brand2';
+import {setupDailyPlayer,playerCrown} from './daily-player.mjs?v=1.8.7';
+import {setupAccounts} from './accounts.mjs?v=1.8.7';
 import {setupRunSummary} from './run-summary.mjs?v=1.8.6';
 import {setupRatingGame, ratingPoints, ratingLeaderboard} from './rating-game.mjs?v=1.8';
 import {gameModes, modeCatalog} from './modes.mjs';
@@ -574,6 +574,7 @@ async function saveArcadeScore(event) {
 }
 
 const accounts = setupAccounts({
+ onStats: username => dailyPlayer.open(username),
  request: (path,input,token) => workerRequest(new URL('./account/'+path,arcadeUrl),input,token),
  onProfile(profile) { signedIn=profile; renderProfile(); dailyReplay.profileChanged(); dailyReplay.invalidate(); if (el('leaderboard-dialog').open || window.nativePage === 'Leaderboard') loadLeaderboard(); if (dailyEnabled()) refreshDailyBoard(); }
 });
