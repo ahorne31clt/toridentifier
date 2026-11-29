@@ -899,7 +899,7 @@ async function loadArchive() {
     if (!catalog) {
       isStatic = true;
       const [response, trackResponse] = await Promise.all([
-        fetch('./tornadoes.json'), fetch('./dat-tracks.json?v=1.8.9'),
+        fetch('./tornadoes.json'), fetch('./dat-tracks.json?v=1.8.10'),
       ]);
       if (!response.ok) throw new Error('The archive could not load. Reload to try again.');
       if (!trackResponse.ok) throw new Error('The survey tracks could not load. Reload to try again.');

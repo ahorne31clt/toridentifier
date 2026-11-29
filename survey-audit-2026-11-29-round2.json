@@ -1,0 +1,383 @@
+{
+  "checked": "2026-11-29",
+  "version": "1.8.10",
+  "added": 5,
+  "previousCoverage": 79,
+  "coverage": 84,
+  "dailyEffectiveFrom": "2026-11-30",
+  "policy": "Original detailed NWS survey lines or damage polygons only. No SPC endpoint approximations, inferred centerlines, unvalidated raster traces, or nearby-event substitutions.",
+  "sourceDirectory": "survey-sources/2026-11-29-round2",
+  "addedTracks": [
+    {
+      "id": "funnel-08c6e68d616c",
+      "name": "Joplin, Missouri",
+      "date": "2011-05-22",
+      "rating": "EF5",
+      "kind": "line",
+      "sourceUrl": "https://www.weather.gov/sgf/news_events_2011may22",
+      "sourceFile": "joplin.kmz",
+      "sourceStoredAs": "joplin.kmz",
+      "sourceSha256": "d6e44350012e11e841edf030e7e73abd9e9498c11cb1197b5a40c543c8a47996",
+      "selector": "Document Joplin Tornado_Path.kml; original 18-vertex LineString",
+      "vertices": 18,
+      "rationale": "Original NWS SGF KMZ linked inside its official commemoration StoryMap. Retains the full Joplin centerline and excludes Galena, Wentworth, Southwest City and all point markers."
+    },
+    {
+      "id": "funnel-3f64a005f139",
+      "name": "Roanoke, Illinois",
+      "date": "2004-07-13",
+      "rating": "F4",
+      "kind": "line",
+      "sourceUrl": "https://www.weather.gov/ilx/13jul04",
+      "sourceFile": "item-a1baaf8432a74822958cfa20dd3dca7e.json",
+      "sourceStoredAs": "item-a1baaf8432a74822958cfa20dd3dca7e.json.gz",
+      "sourceSha256": "a65d9ea6b8726950142b015f76e234a89e3dee4bc5425118d4b81fb32b6b8e71",
+      "selector": "NWS Roanoke Track Map / F0 / Polylines OBJECTID=1; full path",
+      "vertices": 31,
+      "rationale": "Official ILX webmap describes the July 13, 2004 F4 tornado in Woodford County. Full 31-vertex line, not its short F4 subsection, duplicate intensity layers, or plant-location leader. Original F4 event rating retained."
+    },
+    {
+      "id": "funnel-e0da045344f1",
+      "name": "Jarrell, Texas",
+      "date": "1997-05-27",
+      "rating": "F5",
+      "kind": "line",
+      "sourceUrl": "https://www.weather.gov/ewx/wxevent-19970527",
+      "sourceFile": "item-ea7f5694529d4da7abf6ad7b11c31033.json",
+      "sourceStoredAs": "item-ea7f5694529d4da7abf6ad7b11c31033.json.gz",
+      "sourceSha256": "feb38e4038a97d226a2474e77b2358e2cb4b6f7b51be83ae4bb75bf221b27876",
+      "selector": "NWS May1997TornadoTracks / nws_dat_damage_paths / event_id=Jarrell, FID 0–3",
+      "vertices": 14,
+      "rationale": "Embedded NWS survey reconstruction has four contiguous intensity segments with 14 original vertices; the separate regional endpoint-only layer is excluded. Webmap linked by NWS EWX official 25th-anniversary StoryMap. Original catalog F5 rating retained despite retrospective EF labels. No interpolated joins or inferred extensions added."
+    },
+    {
+      "id": "005",
+      "name": "Pilger, Nebraska",
+      "date": "2014-06-16",
+      "rating": "EF4",
+      "kind": "footprint",
+      "sourceUrl": "https://www.weather.gov/oax/event_archive_20140616",
+      "sourceFile": "dat-pilger.json",
+      "sourceStoredAs": "dat-pilger.json.gz",
+      "sourceSha256": "5f87a47c9322cec22223dc47db4c9f66581adb3f097a9ee1e4f7a11edd0c2659",
+      "selector": "DAT Damage Polygons objectid=195826, globalid={3856660F-28C2-4062-84BF-F9BCDA9DE148}, event_id='Tor2'",
+      "vertices": 188,
+      "rationale": "Original DAT Tor2 EF0 outer damage footprint encompasses the full Pilger-town tornado, independently matched to NWS Tornado #2, date, southwest origin, town crossing and northeast/east turn. Excludes Tor3 (Pilger East) and Wakefield, as well as intensity-only interior islands. EF0 is the footprint contour, not the tornado peak rating, which remains EF4."
+    },
+    {
+      "id": "funnel-26b1dfe2bed7",
+      "name": "Katie–Wynnewood, Oklahoma",
+      "date": "2016-05-09",
+      "rating": "EF4",
+      "kind": "footprint",
+      "sourceUrl": "https://www.weather.gov/oun/events-20160509",
+      "sourceFile": "dat-katie.json",
+      "sourceStoredAs": "dat-katie.json.gz",
+      "sourceSha256": "53a57fcfa501c228493cce4e7dd00e5d08dde484b9d6971c4f8ddb9651223860",
+      "selector": "DAT Damage Polygons objectid=391992, globalid={29D17B51-0A65-4C1B-A26B-390CBFD43244}, event_id=''",
+      "vertices": 75,
+      "rationale": "Original quality-controlled DAT polygon explicitly described as Surveyed path. /speg. EF4, date and Garvin County geography match the NWS Katie survey; excludes adjacent Sulphur EF3 and Atoka EF1 polygons. Preserve actual footprint, not a derived centerline."
+    }
+  ],
+  "remaining": [
+    {
+      "id": "006",
+      "name": "Union City, Oklahoma",
+      "date": "1973-05-24",
+      "sourceUrl": "https://www.weather.gov/oun/events-19730524",
+      "status": "The NWS image recovered is a schematic with tornado-stage drawings and a scale bar. It lacks enough validated geographic control for a defensible scoring trace.",
+      "surveyMapUrl": "https://www.weather.gov/images/oun/wxevents/19730524/unioncitymap.png"
+    },
+    {
+      "id": "007",
+      "name": "Near Cordell, Oklahoma",
+      "date": "1981-05-22",
+      "sourceUrl": "https://www.weather.gov/oun/tornadodata-ok-maytornadoes",
+      "status": "Historical NWS county/event records found; no detailed digital survey geometry verified."
+    },
+    {
+      "id": "008",
+      "name": "Near Mayfield, Oklahoma",
+      "date": "1977-05-16",
+      "sourceUrl": "https://www.weather.gov/oun/tornadodata-county-ok-roger_mills",
+      "status": "Historical NWS county records found; no detailed digital survey geometry verified."
+    },
+    {
+      "id": "009",
+      "name": "Near Alfalfa, Oklahoma",
+      "date": "1981-05-22",
+      "sourceUrl": "https://www.weather.gov/oun/tornadodata-county-ok-caddo",
+      "status": "Historical NWS county records found; no detailed digital survey geometry verified."
+    },
+    {
+      "id": "014",
+      "name": "Wichita–Andover, Kansas",
+      "date": "1991-04-26",
+      "sourceUrl": "https://www.weather.gov/ict/toptenkstors",
+      "status": "Historical NWS review/survey material exists. No detailed georeferenced full-path geometry validated."
+    },
+    {
+      "id": "funnel-7048a7242f3b",
+      "name": "Limon, Colorado",
+      "date": "1990-06-06",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "No detailed digital survey geometry verified after the additional source search; endpoint-only records remain excluded."
+    },
+    {
+      "id": "funnel-57a01d0940b2",
+      "name": "Dimmitt, Texas",
+      "date": "1995-06-02",
+      "sourceUrl": "https://www.farmfacility.org/contents/pubs_pdf/2000-Wurman_and_Gill-Finescale_radar_obs_of_the_DimmittTX_2June1995_tornado.pdf",
+      "status": "Primary DOW field-study publication located; damage/radar figures need checked geographic control. The NOAA ArcGIS map found is a different Dimmitt tornado in 2017."
+    },
+    {
+      "id": "funnel-5ae79cb5879c",
+      "name": "Kellerville, Texas",
+      "date": "1995-06-08",
+      "sourceUrl": "https://journals.ametsoc.org/doi/10.1175/1520-0493%282003%29131%3C2197%3ATKTDVD%3E2.0.CO%3B2",
+      "status": "Primary VORTEX damage-survey paper located. Need geographically referenced full-path geometry; retain official catalog F rating rather than changing it to the research damage rating."
+    },
+    {
+      "id": "funnel-7ae1ebeacb9e",
+      "name": "Salt Lake City, Utah",
+      "date": "1999-08-11",
+      "sourceUrl": "https://www.weather.gov/slc/SLC_Tornado",
+      "status": "Recovered original NWS street-level damage survey map. Raster only; needs validated geographic control and boundary tracing.",
+      "surveyMapUrl": "https://www.weather.gov/images/slc/tornado_files/Tornpath.jpe"
+    },
+    {
+      "id": "funnel-d011349c91f6",
+      "name": "Granite Falls, Minnesota",
+      "date": "2000-07-25",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "No detailed original digital survey geometry verified; general statewide historical tracks do not establish detailed ground path."
+    },
+    {
+      "id": "funnel-284a53fb5378",
+      "name": "Cordell, Oklahoma",
+      "date": "2001-10-09",
+      "sourceUrl": "https://www.weather.gov/oun/events-20011009",
+      "status": "The detailed NWS city damage map is cropped at its north and south edges; it does not cover the complete tornado. Full survey report needs further extraction and geographic control.",
+      "surveyMapUrl": "https://www.weather.gov/images/oun/wxevents/20011009/maps/cordell.gif"
+    },
+    {
+      "id": "funnel-e8320209fe31",
+      "name": "Van Wert–Roselms, Ohio",
+      "date": "2002-11-10",
+      "sourceUrl": "https://www.weather.gov/iwx/11102002_tornadoes",
+      "status": "NWS GIS layer checked is endpoint-only. No detailed replacement digital geometry validated."
+    },
+    {
+      "id": "funnel-f176c54fa194",
+      "name": "Kansas City, Kansas",
+      "date": "2003-05-04",
+      "sourceUrl": "https://www.weather.gov/eax/may042003",
+      "status": "Recovered NWS event archive with damage photographs/maps; no original detailed digital survey path validated."
+    },
+    {
+      "id": "funnel-45f66dac98ed",
+      "name": "Oklahoma City–Moore, Oklahoma",
+      "date": "2003-05-08",
+      "sourceUrl": "https://www.weather.gov/oun/events-20030508",
+      "status": "Recovered NWS May 8, 2003 detailed damage-intensity map. Raster only; must align and trace Tornado #3, excluding the separate F0 tornado and straight-line damage.",
+      "surveyMapUrl": "https://www.weather.gov/images/oun/wxevents/20030508/maps/okcmap.jpg"
+    },
+    {
+      "id": "funnel-a2bcf96cb214",
+      "name": "Attica, Kansas",
+      "date": "2004-05-12",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "NWS event archive contains mapped outbreak paths; no independently verified detailed event geometry extracted."
+    },
+    {
+      "id": "funnel-0f7c7dfcb422",
+      "name": "Hallam, Nebraska",
+      "date": "2004-05-22",
+      "sourceUrl": "https://www.weather.gov/oax/hallam",
+      "status": "Recovered original NWS/Emergency Management damage-swath map. Raster only; needs validated geographic alignment and a traced boundary before import.",
+      "surveyMapUrl": "https://www.weather.gov/images/oax/Archives/hallam/hallammap.jpg"
+    },
+    {
+      "id": "funnel-946637a4e71c",
+      "name": "Mulvane, Kansas",
+      "date": "2004-06-12",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "NWS event archive reviewed; no detailed digital survey geometry validated."
+    },
+    {
+      "id": "funnel-fc01e9989378",
+      "name": "Panama City Beach, Florida",
+      "date": "2004-09-15",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "No detailed original survey geometry verified for this specific 2004 event; later Panama City tornado maps excluded."
+    },
+    {
+      "id": "funnel-d3fd184cf5ae",
+      "name": "Stoughton, Wisconsin",
+      "date": "2005-08-18",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "NWS event webmap service is endpoint-only. Newer Stoughton GIS services refer to a different event; no substitution made."
+    },
+    {
+      "id": "funnel-a59c49a38a66",
+      "name": "Caruthersville, Missouri",
+      "date": "2006-04-02",
+      "sourceUrl": "https://www.weather.gov/meg/apr22006tor",
+      "status": "NWS event survey material found; full detailed path geometry still needs extraction and geographic validation."
+    },
+    {
+      "id": "funnel-14cd1d7749dd",
+      "name": "Le Sueur County, Minnesota",
+      "date": "2006-08-24",
+      "sourceUrl": "https://ams.confex.com/ams/pdfpapers/119347.pdf",
+      "status": "NWS-authored conference case study identifies the full Nicollet–Le Sueur track. Survey graphic requires verified geographic alignment and extraction."
+    },
+    {
+      "id": "funnel-06e9736df8f3",
+      "name": "Greensburg, Kansas",
+      "date": "2007-05-04",
+      "sourceUrl": "https://ams.confex.com/ams/24SLS/techprogram/paper_141534.htm",
+      "status": "NWS anniversary material and primary field-survey study located. No original detailed digital track validated; survey figures require extraction/alignment."
+    },
+    {
+      "id": "funnel-fdb4479cd5d8",
+      "name": "Windsor, Colorado",
+      "date": "2008-05-22",
+      "sourceUrl": "https://www.weather.gov/bou/TornadoMay22nd2008",
+      "status": "NWS raster path image found, but linked StoryMap is unrelated. Need validated alignment/tracing or original survey geometry.",
+      "surveyMapUrl": "https://www.weather.gov/images/bou/HistoricalImages/Windsor_Path_resized.png"
+    },
+    {
+      "id": "funnel-6752051853bc",
+      "name": "Parkersburg–New Hartford, Iowa",
+      "date": "2008-05-25",
+      "sourceUrl": "https://www.weather.gov/media/dmx/SigEvents/2008-05-25_ParkersburgServiceAssessment.pdf",
+      "status": "NWS assessment and detailed survey publication found. Need the full 43-mile path; town-only damage close-ups cannot stand in for the complete event."
+    },
+    {
+      "id": "funnel-c992d654a672",
+      "name": "Smithville, Mississippi",
+      "date": "2011-04-27",
+      "sourceUrl": "https://www.weather.gov/meg/apr2011toroutbreaksmithville",
+      "status": "NWS survey maps recovered. DAT polygons near the event only cover the Alabama/Shottsville portion or unrelated Hackleburg damage; no complete Smithville geometry imported."
+    },
+    {
+      "id": "funnel-7ce989151221",
+      "name": "Springfield, Massachusetts",
+      "date": "2011-06-01",
+      "sourceUrl": "https://storymaps.arcgis.com/stories/272ead74dfe348a4a0f10b3b619c9003",
+      "status": "Official NWS BOX anniversary StoryMap contains images/narrative but no embedded downloadable track geometry was found."
+    },
+    {
+      "id": "funnel-ae60067e3c7d",
+      "name": "Dexter, Michigan",
+      "date": "2012-03-15",
+      "sourceUrl": "https://www.weather.gov/dtx/120315tornadoes",
+      "status": "NWS DTX detailed damage-path image and 2012 Storm Data narrative located. Original detailed vector geometry not found; map requires aligned tracing."
+    },
+    {
+      "id": "funnel-4ce9a04ac75a",
+      "name": "Lyons–Salina, Kansas",
+      "date": "2012-04-14",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "NWS ICT/TOP event pages include an old Google Maps survey link. Original detailed vector geometry not yet recovered and verified across the full event."
+    },
+    {
+      "id": "funnel-65eacd44c4f5",
+      "name": "Topeka, Kansas",
+      "date": "1966-06-08",
+      "sourceUrl": "https://www.weather.gov/top/1966TopekaTornadoReview",
+      "status": "Recovered Weather Bureau/ESSA damage-path map. Historic road layout and geographic alignment need validation before tracing.",
+      "surveyMapUrl": "https://www.weather.gov/images/top/66TopekaTor/TrackMap66Tor.JPG"
+    },
+    {
+      "id": "funnel-5d8e773d2a41",
+      "name": "Niles–Wheatland, Ohio and Pennsylvania",
+      "date": "1985-05-31",
+      "sourceUrl": "https://www.weather.gov/cle/event_19850531_85outbreak",
+      "status": "NWS GIS outbreak layer checked is endpoint-only. Need detailed full-event survey geometry, preserving the Ohio/Pennsylvania continuation."
+    }
+  ],
+  "previousTrackIds": [
+    "001",
+    "002",
+    "003",
+    "004",
+    "010",
+    "011",
+    "012",
+    "013",
+    "bellevue-ne-20170616",
+    "funnel-025fd52d4cc3",
+    "funnel-02e7d0e56a6d",
+    "funnel-049a21295156",
+    "funnel-0768d9910bba",
+    "funnel-09c151d7f83e",
+    "funnel-0aed692df915",
+    "funnel-0c637dce9766",
+    "funnel-0e4a22c1d761",
+    "funnel-13399a685ce3",
+    "funnel-1495c086f136",
+    "funnel-18b0a62a9989",
+    "funnel-1b944236901c",
+    "funnel-2aa5c733b656",
+    "funnel-2ae508e3684f",
+    "funnel-2b61e74da208",
+    "funnel-32e21e0f5726",
+    "funnel-3e126c874a87",
+    "funnel-4bd866e74bd6",
+    "funnel-4f086d6bd1cc",
+    "funnel-4f4345950ca2",
+    "funnel-5133769dd844",
+    "funnel-545c315e0d77",
+    "funnel-5831d5e1d2e2",
+    "funnel-5914c5615797",
+    "funnel-591dcff5bf1d",
+    "funnel-62665c4273e0",
+    "funnel-630e6d865688",
+    "funnel-6380d1efed9b",
+    "funnel-735372e04a3b",
+    "funnel-739d0c4da5d3",
+    "funnel-757803d374bc",
+    "funnel-7babe5bf0c81",
+    "funnel-83fa8c2ec4d2",
+    "funnel-85fcf59ea927",
+    "funnel-8765c74cb3c8",
+    "funnel-89528987e4e6",
+    "funnel-8dd823e2fedf",
+    "funnel-90e2c90ac678",
+    "funnel-92520eec2301",
+    "funnel-95e65809f7ae",
+    "funnel-95fffa1bde3b",
+    "funnel-98a90070397c",
+    "funnel-9c50c6705ad1",
+    "funnel-a109e5e543e0",
+    "funnel-a2f58daae583",
+    "funnel-a3636d0b93a0",
+    "funnel-a4f7396d4870",
+    "funnel-aca2965f7b46",
+    "funnel-ad3dda54c93c",
+    "funnel-b7866773210f",
+    "funnel-b9d5ecafed08",
+    "funnel-ba8f31f95ecd",
+    "funnel-c2a4399175fc",
+    "funnel-c4a3cae77dbd",
+    "funnel-c6c06974125a",
+    "funnel-d036adcee9b4",
+    "funnel-d059450e79b5",
+    "funnel-d1c9d664911a",
+    "funnel-d4f410ce70be",
+    "funnel-e1ea9c64523b",
+    "funnel-e3fface27cd4",
+    "funnel-e540c8f809a6",
+    "funnel-e642d46511b4",
+    "funnel-eaa09089921f",
+    "funnel-efb83e66ebcc",
+    "funnel-f2faa63fac34",
+    "funnel-f406b9725f61",
+    "funnel-f84ab50357e8",
+    "funnel-f8d6c11afe0c",
+    "funnel-f9fef06b4e3c"
+  ],
+  "previousGeometrySha256": "3b5956a744697ddf3c48586d0b5e9c553f1d95f3dd7b1bdeb89497d56d456de4"
+}

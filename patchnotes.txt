@@ -1,3 +1,13 @@
+V1.8.10 — November 29, 2026
+Improvements
+- Added five recovered detailed NWS surveys: Joplin (2011), Jarrell (1997), Roanoke (2004), Pilger (2014), and Katie–Wynnewood (2016). Coverage is now 84 of 114 cases.
+- Recovered Joplin’s original 18-vertex NWS KMZ path and Jarrell’s original multi-segment survey map, rather than substituting endpoint-only regional layers.
+- Pilger and Katie use original quality-controlled DAT damage polygons. Pilger uses Tornado #2, which struck town, excluding the eastern twin. The footprint contour rating never changes the tornado’s official peak rating.
+- Newly added geometry starts in Daily Challenges November 30, 2026. Existing scores, accounts, replays and today’s Daily geometry are preserved.
+- Remaining 30 cases have case-specific research notes in survey-audit-2026-11-29-round2.json. Unvalidated raster traces and SPC endpoint approximations remain excluded.
+Deployment
+- No further Worker deployment, SQL migration, database, binding or secret change is required after v1.8.9. The existing Worker refreshes track data with a 60-second upstream cache.
+
 V1.8.9 — November 29, 2026
 Improvements
 - Added 13 detailed NWS surveys: Siren, Henryville, Millbury, Bellemont, Dunlap–Midway, Russiaville–Kokomo, Kalamazoo, Xenia, south of Anadarko (1999), Bridge Creek–Moore (1999), El Reno–Piedmont, Chickasha–Newcastle and Washington–Goldsby (2011).

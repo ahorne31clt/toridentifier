@@ -1,5 +1,14 @@
 # Tornado Guesser
 
+## v1.8.10 — Five more recovered NWS surveys · November 29, 2026
+
+Added detailed survey geometry for Joplin, Jarrell, Roanoke, Pilger, and Katie–Wynnewood. Coverage is now **84/114**: 64 DAT line matches and 20 archived official NWS surveys, including two newly archived DAT damage polygons. These polygon records retain their original DAT identifiers as provenance, not fabricated line-track matches. Pilger's EF0 outline is the outer damage contour for the EF4 town-striking Tornado #2; the eastern twin is excluded. Original F-scale ratings are retained for Jarrell and Roanoke.
+
+All five additions start Daily scoring **November 30, 2026**. Previous geometry, scores and replay snapshots are unchanged. `survey-audit-2026-11-29-round2.json` records source hashes, selectors, original geometry counts and the specific remaining blockers for 30 cases. Immutable original sources are in `survey-sources/2026-11-29-round2/` (JSON compressed without changing its content).
+
+The **v1.8.9 Worker already supports these shapes**; no additional Worker upload, SQL migration, database or settings are needed. It refreshes the data through its existing 60-second upstream cache. Website changed assets use v1.8.10 cache keys. Native iOS bundled files must be updated separately before shipping an app build.
+
+
 ## v1.8.9 — More detailed NWS surveys · November 29, 2026
 
 Added 13 archived detailed surveys, bringing coverage to 79/114. Original centerlines and damage footprints retain source identity, original rating scales, hashes, and independently verifiable source snapshots. No simplified SPC endpoint approximations were imported. Footprints support correct inside-area scoring and replay snapshots; new Daily geometry starts November 30, 2026.
