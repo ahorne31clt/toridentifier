@@ -1,3 +1,4 @@
+import {shareImageFile,setupPhotoSave} from './share-image-actions.mjs?v=1.8.8';
 import {distanceRunStats, ratingRunStats} from './run-summary.mjs';
 import {loadImage, loadShareLogo} from './share-images.mjs?v=1.8.6';
 const colors={all:'#e85b66',iconic:'#f2cd63',recent:'#82c7ff',rating:'#92dfab'};
@@ -14,9 +15,10 @@ export function setupRunShare() {
   const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./run-share.css?v=1.8-replay1',import.meta.url).href;document.head.append(link);
   const canvas=dialog.querySelector('canvas'),share=dialog.querySelector('[data-share-native]'),download=dialog.querySelector('[data-share-download]'),status=dialog.querySelector('.run-share-status'),textBox=dialog.querySelector('textarea');
   let generation=0,url,file,text='';
+  const photoSave=setupPhotoSave({download,status,getFile:()=>file});
   async function open(result) {
     if(result.mode==='daily')return;
-    const at=++generation;if(url)URL.revokeObjectURL(url);url=null;file=null;
+    const at=++generation;if(url)URL.revokeObjectURL(url);url=null;file=null;photoSave.update();
     text=runShareText(result);textBox.value=text;textBox.hidden=true;share.hidden=download.hidden=true;status.textContent='Preparing your rundown…';canvas.hidden=true;
     if(!dialog.open)dialog.showModal();
     const [logo,...images]=await Promise.all([loadShareLogo(),...result.rounds.map(r=>loadImage(r.image))]);
@@ -43,11 +45,11 @@ export function setupRunShare() {
     try {
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
       if(at!==generation||!dialog.open)return;
-      if(!blob)throw Error();file=new File([blob],'tornado-guesser-'+result.mode+'-rundown.png',{type:'image/png'});url=URL.createObjectURL(blob);download.href=url;download.download=file.name;download.hidden=false;share.hidden=!(window.webkit?.messageHandlers?.native||navigator.canShare?.({files:[file]}));status.textContent='';
+      if(!blob)throw Error();file=new File([blob],'tornado-guesser-'+result.mode+'-rundown.png',{type:'image/png'});url=URL.createObjectURL(blob);download.href=url;download.download=file.name;download.hidden=false;share.hidden=!(window.webkit?.messageHandlers?.native||navigator.canShare?.({files:[file]}));status.textContent='';photoSave.update();
     }catch{status.textContent='Image export unavailable. You can still copy your result.'}
   }
-  share.addEventListener('click',async()=>{if(!file)return;try{if(window.webkit?.messageHandlers?.native){window.webkit.messageHandlers.native.postMessage({type:'shareImage',data:canvas.toDataURL('image/png').split(',')[1],text});return}await navigator.share({files:[file],text})}catch(error){if(error.name!=='AbortError')status.textContent='Use Download PNG or Copy result.'}});
+  share.addEventListener('click',async()=>{if(!file||share.disabled)return;const current=file;share.disabled=true;try{await shareImageFile(current)}catch(error){if(error.name!=='AbortError'&&current===file)status.textContent=error.message||'Try Save to Photos or Download PNG.'}finally{share.disabled=false}});
   dialog.querySelector('[data-share-copy]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);status.textContent='Result copied.'}catch{textBox.hidden=false;textBox.focus();textBox.select();status.textContent='Select and copy your result.'}});
-  dialog.addEventListener('close',()=>{generation++;if(url)URL.revokeObjectURL(url);url=file=null;canvas.getContext('2d').clearRect(0,0,1080,1350)});
+  dialog.addEventListener('close',()=>{generation++;if(url)URL.revokeObjectURL(url);url=file=null;photoSave.update();canvas.getContext('2d').clearRect(0,0,1080,1350)});
   return {open};
 }

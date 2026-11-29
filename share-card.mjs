@@ -1,3 +1,4 @@
+import {shareImageFile,setupPhotoSave} from './share-image-actions.mjs?v=1.8.8';
 import {loadShareLogo} from './share-images.mjs?v=1.8.6';
 
 const cream = '#f3f0e7';
@@ -106,6 +107,7 @@ export function setupDailyShare(getResult) {
   let url;
   let image;
   let generation = 0;
+  const photoSave=setupPhotoSave({download,status,getFile:()=>image});
 
   function openDailyShare(result = getResult()) {
     if (!result || dialog.open) return;
@@ -118,6 +120,7 @@ export function setupDailyShare(getResult) {
     ].join('\n');
     textBox.value = text;
     textBox.hidden = download.hidden = nativeShare.hidden = true;
+    image=null;photoSave.update();
     status.textContent = 'Preparing your result…';
     canvas.hidden = true;
     dialog.showModal();
@@ -144,6 +147,7 @@ export function setupDailyShare(getResult) {
       download.download = image.name;
       download.hidden = false;
       nativeShare.hidden = !(window.webkit?.messageHandlers?.native || navigator.canShare?.({files: [image]}));
+      photoSave.update();
     }, 'image/png');
   }
 
@@ -161,19 +165,17 @@ export function setupDailyShare(getResult) {
   });
 
   nativeShare.addEventListener('click', async () => {
-    if (!image) return;
-    try {
-      if(window.webkit?.messageHandlers?.native){window.webkit.messageHandlers.native.postMessage({type:'shareImage',data:canvas.toDataURL('image/png').split(',')[1],text:textBox.value});return;}
-      await navigator.share({files: [image], text: textBox.value});
-    } catch (error) {
-      if (error.name !== 'AbortError') status.textContent = 'Use Download PNG to save the image.';
-    }
+    if (!image || nativeShare.disabled) return;
+    const current=image;nativeShare.disabled=true;
+    try { await shareImageFile(current); }
+    catch(error) {if(error.name!=='AbortError'&&current===image)status.textContent=error.message||'Try Save to Photos or Download PNG.';}
+    finally {nativeShare.disabled=false;}
   });
 
   dialog.addEventListener('close', () => {
     generation++;
     if (url) URL.revokeObjectURL(url);
-    url = image = null;
+    url = image = null;photoSave.update();
   });
   return openDailyShare;
 }

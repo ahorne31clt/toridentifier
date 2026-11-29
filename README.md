@@ -1,5 +1,9 @@
 # Tornado Guesser
 
+## v1.8.8 — Mobile image sharing · November 29, 2026
+
+Daily, rundown and player stats shares send the image without a text attachment. Native iOS build 7 adds Save to Photos with add-only authorization, a required usage description, stable native sheet payloads and save feedback. Web downloads remain available for Files. No Cloudflare or database migration.
+
 ## v1.8.7 — Player stats sharing · November 28, 2026
 
 Share your Daily player stats from Account or Daily player history as a branded PNG or text. Uses existing player history data; no backend or database migration is needed.

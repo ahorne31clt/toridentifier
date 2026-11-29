@@ -1,4 +1,4 @@
-import {setupPlayerShare} from './player-share.mjs?v=1.8.7';
+import {setupPlayerShare} from './player-share.mjs?v=1.8.8';
 import {playerRank} from './scoring.mjs';
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const miles=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}).format(n)+' mi':'—';
