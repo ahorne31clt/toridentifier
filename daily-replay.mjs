@@ -55,9 +55,9 @@ export function setupDailyReplay({request, getUsername}) {
     const L=window.L,map=L.map(root,{scrollWheelZoom:false,fadeAnimation:false});maps.push(map);map.attributionControl.setPrefix(false);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
     const point=[round.point.lat,round.point.lng],actual=[round.reference.lat,round.reference.lng],paths=(round.paths||[]).map(path=>path.map(([lng,lat])=>[lat,lng])),bounds=L.latLngBounds([point,actual]);
-    if(paths.length){L.polyline(paths,{color:'#e5ba79',weight:5,opacity:.95,interactive:false,className:'survey-track'}).addTo(map);paths.forEach(path=>path.forEach(vertex=>bounds.extend(vertex)))}
+    if(paths.length){const polygons=(round.polygons||[]).map(polygon=>polygon.map(ring=>ring.map(([lng,lat])=>[lat,lng])));if(polygons.length)L.polygon(polygons,{color:'#e5ba79',weight:3,fillOpacity:.15,interactive:false}).addTo(map);else L.polyline(paths,{color:'#e5ba79',weight:5,opacity:.95,interactive:false,className:'survey-track'}).addTo(map);paths.forEach(path=>path.forEach(vertex=>bounds.extend(vertex)))}
     L.polyline([point,actual],{color:'#e85b66',weight:2,dashArray:'5 6',interactive:false}).addTo(map);
-    const tip=node('span',username+'’s guess');L.marker(point,{icon:L.divIcon({className:'target',iconSize:[21,21]})}).addTo(map).bindTooltip(tip);L.marker(actual,{icon:L.divIcon({className:'target actual',iconSize:[21,21]})}).addTo(map).bindTooltip(paths.length?'Nearest point on surveyed track':'Recorded location');
+    const tip=node('span',username+'’s guess');L.marker(point,{icon:L.divIcon({className:'target',iconSize:[21,21]})}).addTo(map).bindTooltip(tip);L.marker(actual,{icon:L.divIcon({className:'target actual',iconSize:[21,21]})}).addTo(map).bindTooltip(paths.length?(round.polygons?.length?'Nearest point in surveyed damage area':'Nearest point on surveyed track'):'Recorded location');
     map.fitBounds(bounds,{padding:[35,50],maxZoom:11,animate:false});
   }
   dialog.addEventListener('close',()=>{window.webkit?.messageHandlers?.native?.postMessage({type:'replayVisibility',visible:false});generation++;clearReplay()});

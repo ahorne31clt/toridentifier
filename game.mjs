@@ -1,10 +1,10 @@
-import {setupDailyReplay} from './daily-replay.mjs?v=1.8-replay1';
+import {setupDailyReplay} from './daily-replay.mjs?v=1.8.9';
 import {setupDailyPlayer,playerCrown} from './daily-player.mjs?v=1.8.8';
 import {setupAccounts} from './accounts.mjs?v=1.8.7';
 import {setupRunSummary} from './run-summary.mjs?v=1.8.8';
 import {setupRatingGame, ratingPoints, ratingLeaderboard} from './rating-game.mjs?v=1.8';
 import {gameModes, modeCatalog} from './modes.mjs';
-import {playerRank, playerRankBands, gradeBands, roundsPerRun, scoreGuess, trackPaths, validDate, dailyTrack} from './scoring.mjs?v=1.8.2';
+import {playerRank, playerRankBands, gradeBands, roundsPerRun, scoreGuess, trackPaths, trackPolygons, validDate, dailyTrack} from './scoring.mjs?v=1.8.9';
 import {setupCitySearch} from './city-search.mjs';
 import {setupDailyShare} from './share-card.mjs?v=1.8.8';
 
@@ -319,23 +319,24 @@ function renderResult({event, record, point: guess}) {
   const actual = [reference.lat, reference.lng];
   const target = [guess.lat, guess.lng];
   const paths = trackPaths(event.track).map(path => path.map(([lng, lat]) => [lat, lng]));
+  const polygons = trackPolygons(event.track).map(polygon => polygon.map(ring => ring.map(([lng,lat])=>[lat,lng])));
   const hasTrack = Boolean(record.reference && paths.length);
   if (hasTrack) {
-    const track = window.L.polyline(paths, {
+    const track = (polygons.length ? window.L.polygon(polygons, {fillOpacity:0.15, color:'#e5ba79',weight:3,interactive:false}).addTo(layers) : window.L.polyline(paths, {
       color: '#e5ba79', weight: 5, opacity: 0.95, interactive: false, className: 'survey-track',
-    }).addTo(layers);
+    }).addTo(layers));
     el('zoom-track').hidden = false;
     el('zoom-track').onclick = () => map.fitBounds(track.getBounds(), {padding: [30, 30], maxZoom: 13});
   }
   el('center-target').hidden = true;
   window.L.polyline([target, actual], {color: '#f38b86', weight: 2, dashArray: '5 6', interactive: false}).addTo(layers);
   addMarker(target);
-  addMarker(actual, true, hasTrack ? 'Nearest point on surveyed track' : 'Recorded location');
+  addMarker(actual, true, hasTrack ? (polygons.length ? 'Nearest point in surveyed damage area' : 'Nearest point on surveyed track') : 'Recorded location');
   const bounds = window.L.latLngBounds([target, actual]);
   if (hasTrack) paths.forEach(path => path.forEach(vertex => bounds.extend(vertex)));
   map.fitBounds(bounds, {padding: [35, 50], maxZoom: 11, animate: false});
   el('map').parentElement.classList.add('revealed');
-  el('map-state').textContent = hasTrack ? 'Red guess · Gold track' : 'Red guess · Gold event';
+  el('map-state').textContent = hasTrack ? (polygons.length ? 'Red guess · Gold survey area' : 'Red guess · Gold track') : 'Red guess · Gold event';
   el('event-name').textContent = event.name;
   el('event-date').textContent = dateFormat.format(new Date(event.date));
   showMessage('event-rating', event.rating);
@@ -898,7 +899,7 @@ async function loadArchive() {
     if (!catalog) {
       isStatic = true;
       const [response, trackResponse] = await Promise.all([
-        fetch('./tornadoes.json'), fetch('./dat-tracks.json?v=1.8.5'),
+        fetch('./tornadoes.json'), fetch('./dat-tracks.json?v=1.8.9'),
       ]);
       if (!response.ok) throw new Error('The archive could not load. Reload to try again.');
       if (!trackResponse.ok) throw new Error('The survey tracks could not load. Reload to try again.');

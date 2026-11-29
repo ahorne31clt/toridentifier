@@ -69,3 +69,19 @@ test('Daily lineup, first-score rule, lookup and share grades survive',async()=>
  assert.equal((await call('/daily-score?gamertag=Daily%20tester&day='+lineup.day)).data.averageMiles,lookup.data.averageMiles);
  assert.equal((await call('/leaderboard')).data.entries[0].username,'Legacy');
 });
+test('Server and client agree on new survey-footprint scoring',async()=>{
+ const {scoreGuess,trackPolygons,nearestSurveyPoint,nearestTrackPoint,trackPaths}=await import('../scoring.mjs');
+ const pool=catalog.filter(e=>trackPolygons(tracks[e.id]).length).slice(0,5);
+ assert.equal(pool.length,5);
+ const guesses=pool.map(e=>{
+  const track=tracks[e.id],ring=trackPolygons(track)[0][0],xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);let best;
+  for(let x=1;x<12;x++)for(let y=1;y<12;y++){
+    const point={lng:Math.min(...xs)+(Math.max(...xs)-Math.min(...xs))*x/12,lat:Math.min(...ys)+(Math.max(...ys)-Math.min(...ys))*y/12};
+    if(nearestSurveyPoint(point,track).miles===0){const edge=nearestTrackPoint(point,trackPaths(track)).miles;if(!best||edge>best.edge)best={point,edge};}
+  }
+  assert.ok(best&&best.edge>1e-5,'interior test point exists');return{id:e.id,point:best.point};
+ });
+ const expected=guesses.reduce((sum,g)=>sum+scoreGuess({...pool.find(e=>e.id===g.id),track:tracks[g.id]},g.point,null).miles,0)/5;
+ const response=await call('/leaderboard?mode=all',{username:'SurveyParity',runId:crypto.randomUUID().replaceAll('-',''),guesses});
+ assert.equal(response.status,200,JSON.stringify(response));assert.equal(response.data.averageMiles,Math.round(expected*10)/10);
+});

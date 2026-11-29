@@ -1,5 +1,11 @@
 # Tornado Guesser
 
+## v1.8.9 — More detailed NWS surveys · November 29, 2026
+
+Added 13 archived detailed surveys, bringing coverage to 79/114. Original centerlines and damage footprints retain source identity, original rating scales, hashes, and independently verifiable source snapshots. No simplified SPC endpoint approximations were imported. Footprints support correct inside-area scoring and replay snapshots; new Daily geometry starts November 30, 2026.
+
+**Deployment order:** update the existing Cloudflare Worker with `cloudflare/worker.js` first, then publish this GitHub/site version. Keep the existing DB and secrets; no schema changes. Worker scoring and browser scoring must ship together.
+
 ## v1.8.8 — Mobile image sharing · November 29, 2026
 
 Daily, rundown and player stats shares send the image without a text attachment. Native iOS build 7 adds Save to Photos with add-only authorization, a required usage description, stable native sheet payloads and save feedback. Web downloads remain available for Files. No Cloudflare or database migration.

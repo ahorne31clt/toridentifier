@@ -1,0 +1,432 @@
+{
+  "checked": "2026-11-29",
+  "added": 13,
+  "previousCoverage": 66,
+  "coverage": 79,
+  "dailyEffectiveFrom": "2026-11-30",
+  "policy": "Detailed NWS multi-vertex tracks and survey footprints only; no SPC endpoint approximations added.",
+  "addedTracks": [
+    {
+      "id": "funnel-1b944236901c",
+      "name": "Siren, Wisconsin",
+      "date": "2001-06-18",
+      "rating": "F3",
+      "kind": "line",
+      "sourceUrl": "https://www.weather.gov/dlh/010618_severewx",
+      "sourceFile": "siren.kmz",
+      "sourceSha256": "25824651ff171e010ba5ff699b9dc46790e2b234b187a39a25d86fa5336c73f5",
+      "selector": "Placemark: Tornado Path",
+      "vertices": 14,
+      "rationale": "Named NWS tornado centerline; excludes the separate width polygon."
+    },
+    {
+      "id": "funnel-e1ea9c64523b",
+      "name": "Xenia, Ohio",
+      "date": "1974-04-03",
+      "rating": "F5",
+      "kind": "footprint",
+      "sourceUrl": "https://www.weather.gov/iln/19740403_trackmap",
+      "sourceFile": "xenia.kmz",
+      "sourceSha256": "4bde2c734c80d81840ce26e489cf50ee6a55b0bc753182030c0b154f5f2aeec5",
+      "selector": "Xenia 1974 F5 Tornado Track (approx)",
+      "vertices": 34,
+      "rationale": "Official NWS mapped approximate damage-area polygon, not a fabricated centerline; original geometry retained."
+    },
+    {
+      "id": "010",
+      "name": "South of Anadarko, Oklahoma",
+      "date": "1999-05-03",
+      "rating": "F3",
+      "kind": "footprint",
+      "sourceUrl": "https://www.weather.gov/oun/events-19990503",
+      "sourceFile": "may1999.kml",
+      "sourceSha256": "0382939d07a8cb1a34c2a484c8a5c86bb29cfd4f461ed0bbbb6297c3ee3053eb",
+      "selector": "Detailed survey ID A3",
+      "vertices": 5,
+      "rationale": "NWS event table and survey A3 agree on original F rating, date, location and event identity. A3 is the Apache-area F3, distinct from the short Anadarko F0."
+    },
+    {
+      "id": "funnel-0e4a22c1d761",
+      "name": "Bridge Creek–Moore, Oklahoma",
+      "date": "1999-05-03",
+      "rating": "F5",
+      "kind": "footprint",
+      "sourceUrl": "https://www.weather.gov/oun/events-19990503",
+      "sourceFile": "may1999.kml",
+      "sourceSha256": "0382939d07a8cb1a34c2a484c8a5c86bb29cfd4f461ed0bbbb6297c3ee3053eb",
+      "selector": "Detailed survey ID A9",
+      "vertices": 401,
+      "rationale": "NWS event table and survey A9 agree on original F rating, date, location and event identity. A3 is the Apache-area F3, distinct from the short Anadarko F0."
+    },
+    {
+      "id": "funnel-98a90070397c",
+      "name": "El Reno–Piedmont, Oklahoma",
+      "date": "2011-05-24",
+      "rating": "EF5",
+      "kind": "footprint",
+      "sourceUrl": "https://www.weather.gov/oun/events-20110524",
+      "sourceFile": "may2011.zip",
+      "sourceSha256": "1fa40f647d1f3cc976327ae1a79427723e1c3d0c304d80a66540c55113b9cf89",
+      "selector": "110524_tornadoes.shp Tornado=B2",
+      "vertices": 109,
+      "rationale": "Original NWS shapefile, matched explicit tornado ID, rating and survey start/end times; corrected stale folder in page download link."
+    },
+    {
+      "id": "funnel-0aed692df915",
+      "name": "Chickasha–Newcastle, Oklahoma",
+      "date": "2011-05-24",
+      "rating": "EF4",
+      "kind": "footprint",
+      "sourceUrl": "https://www.weather.gov/oun/events-20110524",
+      "sourceFile": "may2011.zip",
+      "sourceSha256": "1fa40f647d1f3cc976327ae1a79427723e1c3d0c304d80a66540c55113b9cf89",
+      "selector": "110524_tornadoes.shp Tornado=C1",
+      "vertices": 95,
+      "rationale": "Original NWS shapefile, matched explicit tornado ID, rating and survey start/end times; corrected stale folder in page download link."
+    },
+    {
+      "id": "funnel-e540c8f809a6",
+      "name": "Washington–Goldsby, Oklahoma",
+      "date": "2011-05-24",
+      "rating": "EF4",
+      "kind": "footprint",
+      "sourceUrl": "https://www.weather.gov/oun/events-20110524",
+      "sourceFile": "may2011.zip",
+      "sourceSha256": "1fa40f647d1f3cc976327ae1a79427723e1c3d0c304d80a66540c55113b9cf89",
+      "selector": "110524_tornadoes.shp Tornado=D1",
+      "vertices": 56,
+      "rationale": "Original NWS shapefile, matched explicit tornado ID, rating and survey start/end times; corrected stale folder in page download link."
+    },
+    {
+      "id": "funnel-025fd52d4cc3",
+      "name": "Henryville, Indiana",
+      "date": "2012-03-02",
+      "rating": "EF4",
+      "kind": "line",
+      "sourceUrl": "https://www.weather.gov/lmk/03022012_clark_in",
+      "sourceFile": "item-7405d1dfc91546b48a5870e5669cdbf2.json",
+      "sourceSha256": "f54309f24fd8af42a7a36410ac72db5b61749e108c843cec5a4271ca2b62e23f",
+      "selector": "NWS web map feature collection EF4_track",
+      "vertices": 29,
+      "rationale": "NWS-owned event-specific web map centerline; event rating, place and date corroborated by NWS survey page.",
+      "sourceStoredAs": "item-7405d1dfc91546b48a5870e5669cdbf2.json.gz"
+    },
+    {
+      "id": "funnel-d059450e79b5",
+      "name": "Lake Township–Millbury, Ohio",
+      "date": "2010-06-05",
+      "rating": "EF4",
+      "kind": "line",
+      "sourceUrl": "https://www.weather.gov/cle/event_20100605_MillburyTornado",
+      "sourceFile": "item-49df8bcb23f64aa082abd0b1dd0fb984.json",
+      "sourceSha256": "7344b35a08fa6282c46d92ecdf361bdf3f7e40f3263728c1f90a501484068571",
+      "selector": "NWS web map feature collection Lines",
+      "vertices": 5,
+      "rationale": "NWS-owned event-specific web map centerline; event rating, place and date corroborated by NWS survey page.",
+      "sourceStoredAs": "item-49df8bcb23f64aa082abd0b1dd0fb984.json.gz"
+    },
+    {
+      "id": "funnel-09c151d7f83e",
+      "name": "Kalamazoo, Michigan",
+      "date": "1980-05-13",
+      "rating": "F3",
+      "kind": "footprint",
+      "sourceUrl": "https://www.weather.gov/grr/events",
+      "sourceFile": "item-43b85e6b41dc4efbafa1a11db9fc60b0.json",
+      "sourceSha256": "66cdc496fa2f568933ca0d9742266be59084b903d2e6d464bef432da52c66a2f",
+      "selector": "Kalamazoo_Torpath polygons, all 7 damage segments",
+      "vertices": 402,
+      "rationale": "NWS.GRR story map references Joe.Ceru_noaa web map; preserved original F3 event rating despite retrospective EF labels; Web Mercator converted analytically to WGS84.",
+      "sourceStoredAs": "item-43b85e6b41dc4efbafa1a11db9fc60b0.json.gz"
+    },
+    {
+      "id": "funnel-7babe5bf0c81",
+      "name": "Dunlap–Midway, Indiana",
+      "date": "1965-04-11",
+      "rating": "F4",
+      "kind": "line",
+      "sourceUrl": "https://www.weather.gov/iwx/1965_palmsunday_50",
+      "sourceFile": "service-PalmSundayOutbreakTornadoLines.json",
+      "sourceSha256": "96e91ba19184d5b3841b405ff9099e9d692c46caca6116fbbb1734e7ee16311b",
+      "selector": "PalmSundayOutbreakTornadoLines FID=13",
+      "vertices": 20,
+      "rationale": "Official NWS event web-map line with multiple survey vertices. Wakarusa–Middlebury/Midway is the FIRST Dunlap tornado; excludes FID 19, the later Sunnyside tornado.",
+      "sourceStoredAs": "service-PalmSundayOutbreakTornadoLines.json.gz"
+    },
+    {
+      "id": "funnel-83fa8c2ec4d2",
+      "name": "Russiaville–Kokomo, Indiana",
+      "date": "1965-04-11",
+      "rating": "F4",
+      "kind": "line",
+      "sourceUrl": "https://www.weather.gov/ind/palmsuntor",
+      "sourceFile": "service-PalmSundayOutbreakTornadoLines.json",
+      "sourceSha256": "96e91ba19184d5b3841b405ff9099e9d692c46caca6116fbbb1734e7ee16311b",
+      "selector": "PalmSundayOutbreakTornadoLines FID=20",
+      "vertices": 45,
+      "rationale": "Official NWS event web-map line with multiple survey vertices.",
+      "sourceStoredAs": "service-PalmSundayOutbreakTornadoLines.json.gz"
+    },
+    {
+      "id": "funnel-2ae508e3684f",
+      "name": "Bellemont, Arizona",
+      "date": "2010-10-06",
+      "rating": "EF3",
+      "kind": "line",
+      "sourceUrl": "https://www.weather.gov/fgz/TornadoesOct2010",
+      "sourceFile": "service-October2010TornadoPathsFGZ_Correct.json",
+      "sourceSha256": "94064200b56c49191380d7c1f9eee1110249dcae949d01c5f331f98af98c3805",
+      "selector": "October2010TornadoPathsFGZ_Correct FID=4",
+      "vertices": 51,
+      "rationale": "Official NWS event web-map line with multiple survey vertices. FID 4 matches the EF3 Storm Data path from 35.0500,-111.8650 to 35.4866,-111.7788; other Bellemont tracks excluded.",
+      "sourceStoredAs": "service-October2010TornadoPathsFGZ_Correct.json.gz"
+    }
+  ],
+  "remaining": [
+    {
+      "id": "005",
+      "name": "Pilger, Nebraska",
+      "date": "2014-06-16",
+      "sourceUrl": "https://www.weather.gov/oax/event_archive_20140616",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "006",
+      "name": "Union City, Oklahoma",
+      "date": "1973-05-24",
+      "sourceUrl": "https://www.weather.gov/oun/events-19730524",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "007",
+      "name": "Near Cordell, Oklahoma",
+      "date": "1981-05-22",
+      "sourceUrl": "https://www.weather.gov/oun/tornadodata-ok-maytornadoes",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "008",
+      "name": "Near Mayfield, Oklahoma",
+      "date": "1977-05-16",
+      "sourceUrl": "https://www.weather.gov/oun/tornadodata-county-ok-roger_mills",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "009",
+      "name": "Near Alfalfa, Oklahoma",
+      "date": "1981-05-22",
+      "sourceUrl": "https://www.weather.gov/oun/tornadodata-county-ok-caddo",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "014",
+      "name": "Wichita–Andover, Kansas",
+      "date": "1991-04-26",
+      "sourceUrl": "https://www.weather.gov/ict/toptenkstors",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-7048a7242f3b",
+      "name": "Limon, Colorado",
+      "date": "1990-06-06",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-57a01d0940b2",
+      "name": "Dimmitt, Texas",
+      "date": "1995-06-02",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-5ae79cb5879c",
+      "name": "Kellerville, Texas",
+      "date": "1995-06-08",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-e0da045344f1",
+      "name": "Jarrell, Texas",
+      "date": "1997-05-27",
+      "sourceUrl": "https://www.weather.gov/ewx/wxevent-19970527",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-7ae1ebeacb9e",
+      "name": "Salt Lake City, Utah",
+      "date": "1999-08-11",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-d011349c91f6",
+      "name": "Granite Falls, Minnesota",
+      "date": "2000-07-25",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-284a53fb5378",
+      "name": "Cordell, Oklahoma",
+      "date": "2001-10-09",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-e8320209fe31",
+      "name": "Van Wert–Roselms, Ohio",
+      "date": "2002-11-10",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-f176c54fa194",
+      "name": "Kansas City, Kansas",
+      "date": "2003-05-04",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-45f66dac98ed",
+      "name": "Oklahoma City–Moore, Oklahoma",
+      "date": "2003-05-08",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-a2bcf96cb214",
+      "name": "Attica, Kansas",
+      "date": "2004-05-12",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-0f7c7dfcb422",
+      "name": "Hallam, Nebraska",
+      "date": "2004-05-22",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-946637a4e71c",
+      "name": "Mulvane, Kansas",
+      "date": "2004-06-12",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-3f64a005f139",
+      "name": "Roanoke, Illinois",
+      "date": "2004-07-13",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-fc01e9989378",
+      "name": "Panama City Beach, Florida",
+      "date": "2004-09-15",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-d3fd184cf5ae",
+      "name": "Stoughton, Wisconsin",
+      "date": "2005-08-18",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-a59c49a38a66",
+      "name": "Caruthersville, Missouri",
+      "date": "2006-04-02",
+      "sourceUrl": "https://www.weather.gov/meg/apr22006tor",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-14cd1d7749dd",
+      "name": "Le Sueur County, Minnesota",
+      "date": "2006-08-24",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-06e9736df8f3",
+      "name": "Greensburg, Kansas",
+      "date": "2007-05-04",
+      "sourceUrl": "https://www.weather.gov/ddc/greensburgfiveyear",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-fdb4479cd5d8",
+      "name": "Windsor, Colorado",
+      "date": "2008-05-22",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-6752051853bc",
+      "name": "Parkersburg–New Hartford, Iowa",
+      "date": "2008-05-25",
+      "sourceUrl": "https://www.weather.gov/media/dvn/ParkersburgSvcAssmntfinal.pdf",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-c992d654a672",
+      "name": "Smithville, Mississippi",
+      "date": "2011-04-27",
+      "sourceUrl": "https://www.weather.gov/meg/apr2011toroutbreaksmithville",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-08c6e68d616c",
+      "name": "Joplin, Missouri",
+      "date": "2011-05-22",
+      "sourceUrl": "https://www.weather.gov/media/publications/assessments/Joplin_tornado.pdf",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-7ce989151221",
+      "name": "Springfield, Massachusetts",
+      "date": "2011-06-01",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-ae60067e3c7d",
+      "name": "Dexter, Michigan",
+      "date": "2012-03-15",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-4ce9a04ac75a",
+      "name": "Lyons–Salina, Kansas",
+      "date": "2012-04-14",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-26b1dfe2bed7",
+      "name": "Katie–Wynnewood, Oklahoma",
+      "date": "2016-05-09",
+      "sourceUrl": "https://www.spc.noaa.gov/wcm/#data",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-65eacd44c4f5",
+      "name": "Topeka, Kansas",
+      "date": "1966-06-08",
+      "sourceUrl": "https://www.weather.gov/top/1966topekatornado",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    },
+    {
+      "id": "funnel-5d8e773d2a41",
+      "name": "Niles–Wheatland, Ohio and Pennsylvania",
+      "date": "1985-05-31",
+      "sourceUrl": "https://www.weather.gov/cle/event_19850531_85outbreak",
+      "status": "Needs validated detailed geometry or careful georeferencing of a published survey map; endpoint-only records excluded."
+    }
+  ]
+}

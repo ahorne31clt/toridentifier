@@ -75,6 +75,25 @@ function trackPaths(track) {
   return track?.features.flatMap(feature => feature.paths) || [];
 }
 
+// Survey footprints retain their outer rings and holes; never infer a centerline.
+function trackPolygons(track) {
+  return track?.features.flatMap(feature => feature.polygons || []) || [];
+}
+function inRing(point,ring) {
+  let inside=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
+    const [xi,yi]=ring[i],[xj,yj]=ring[j];
+    if((yi>point.lat)!==(yj>point.lat) && point.lng<(xj-xi)*(point.lat-yi)/(yj-yi)+xi)inside=!inside;
+  }
+  return inside;
+}
+function nearestSurveyPoint(point,track) {
+  for(const [outer,...holes] of trackPolygons(track)) {
+    if(inRing(point,outer) && !holes.some(hole=>inRing(point,hole)))return {miles:0,reference:{lat:point.lat,lng:point.lng}};
+  }
+  return nearestTrackPoint(point,trackPaths(track));
+}
+
 function validDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return false;
   const date = new Date(value);
@@ -91,7 +110,7 @@ function scoreGuess(tornado, point, date) {
   const lngArc = radians(tornado.lng - point.lng);
   const a = Math.sin(latArc / 2) ** 2 +
     Math.cos(radians(point.lat)) * Math.cos(radians(tornado.lat)) * Math.sin(lngArc / 2) ** 2;
-  const trackScore = nearestTrackPoint(point, trackPaths(tornado.track));
+  const trackScore = nearestSurveyPoint(point, tornado.track);
   const miles = trackScore?.miles ?? earthMiles * 2 * Math.asin(Math.sqrt(Math.min(1, a)));
   const [grade] = gradeBands.find(([, limit]) => miles <= limit);
   const dateError = date ? Math.abs(Date.parse(tornado.date) - Date.parse(date)) / 86400000 : null;
@@ -169,7 +188,7 @@ async function readArchive(mode=null,day=null) {
   const options = {cf: {cacheEverything: true, cacheTtlByStatus: {'200-299': 60, '400-599': 0}}};
   const [catalogResponse, trackResponse] = await Promise.all([
     fetch(site + '/tornadoes.json', options),
-    fetch(site + '/dat-tracks.json?v=1.8.5', options),
+    fetch(site + '/dat-tracks.json?v=1.8.9', options),
   ]);
   if (!catalogResponse.ok || !trackResponse.ok) throw new Error('Archive unavailable');
   const [catalog, tracks] = await Promise.all([catalogResponse.json(), trackResponse.json()]);
@@ -264,7 +283,7 @@ async function saveModeRun(db, mode, day, input, archive, username, key, scoreTe
         rating: event.rating, image: event.image, point: {lat: guess.point.lat, lng: guess.point.lng},
         actual: {lat: event.lat, lng: event.lng},
         reference: score.reference || {lat: event.lat, lng: event.lng},
-        miles: score.miles, grade: score.grade, paths: trackPaths(event.track)};
+        miles: score.miles, grade: score.grade, paths: trackPaths(event.track), polygons: trackPolygons(event.track)};
     });
     statements.splice(1, 0, db.prepare(`
       INSERT INTO daily_replays (board, gamertag_key, run_id, rounds, saved_at)

@@ -1,3 +1,12 @@
+V1.8.9 — November 29, 2026
+Improvements
+- Added 13 detailed NWS surveys: Siren, Henryville, Millbury, Bellemont, Dunlap–Midway, Russiaville–Kokomo, Kalamazoo, Xenia, south of Anadarko (1999), Bridge Creek–Moore (1999), El Reno–Piedmont, Chickasha–Newcastle and Washington–Goldsby (2011).
+- Survey coverage increases from 66 to 79 of 114 cases. No simplified SPC endpoint lines added.
+- Damage-area polygons are preserved as survey footprints, not invented centerlines. Guesses inside a footprint score zero; outside guesses use the nearest surveyed boundary. Replay preserves the original geometry snapshot.
+- Existing surveys, ratings and stored scores are unchanged. New Daily scoring geometry activates November 30, 2026.
+Deployment
+- Deploy the updated Cloudflare worker.js to the EXISTING worker before publishing this site/data version. No SQL, bindings, secrets or new database are required.
+
 V1.8.8 — November 29, 2026
 Bug fixes
 - Mobile shares send the PNG by itself so image actions work reliably. Copy result text separately.

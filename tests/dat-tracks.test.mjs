@@ -14,11 +14,11 @@ test('28 reviewed new DAT matches have unique source IDs, intact paths and origi
 
 test('Archived NWS surveys retain source geometry, distinct provenance and Daily activation',async()=>{
  const archive=JSON.parse(await readFile(new URL('../nws-archive-tracks.json',import.meta.url)));
- assert.equal(Object.keys(archive).length,2);assert.equal(Object.keys(tracks).length,66);
+ assert.equal(Object.keys(archive).length,15);assert.equal(Object.keys(tracks).length,79);
  for(const [id,t] of Object.entries(archive)){
    assert.deepEqual(tracks[id],t);assert.equal(t.sourceType,'nws-archive');
    assert.match(t.sourceUrl,/^https:\/\/www\.weather\.gov\//);assert.ok(t.sourceLabel);
-   assert.equal(dailyTrack(t,'2026-11-27'),undefined);assert.equal(dailyTrack(t,'2026-11-28'),t);
+   assert.equal(dailyTrack(t,'2026-11-27'),undefined);assert.equal(dailyTrack(t,t.dailyEffectiveFrom),t);
    for(const f of t.features){assert.equal(f.globalId,undefined);assert.equal(f.eventDate,events.find(e=>e.id===id).date);for(const path of f.paths)for(const [lng,lat] of path)assert.ok(scoreGuess({...events.find(e=>e.id===id),track:t},{lng,lat},null).miles<1e-5);}
  }
  assert.equal(trackPaths(archive['002'])[0].length,56);

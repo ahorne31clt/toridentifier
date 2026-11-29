@@ -127,7 +127,10 @@ function checkTracks(tracks) {
           feature.globalId !== undefined || feature.eventDate !== eventById.get(id).date ||
           !feature.paths?.length || feature.paths.some(path => path.length < 2 ||
             path.some(([lng, lat]) => !validPoint({lng, lat}))) ||
-          nearestTrackPoint(eventById.get(id), feature.paths).miles > 75)) {
+          nearestTrackPoint(eventById.get(id), feature.paths).miles > 75 ||
+          (feature.polygons && (!Array.isArray(feature.polygons) || !feature.polygons.length ||
+            !isDeepStrictEqual(feature.paths,feature.polygons.flat()) || feature.polygons.some(polygon =>
+              !polygon.length || polygon.some(ring => ring.length<4 || !isDeepStrictEqual(ring[0],ring.at(-1)))))))) {
       throw new Error('Check reviewed NWS archive geometry and provenance for event ' + id);
     }
   }
