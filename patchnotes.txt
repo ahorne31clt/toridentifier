@@ -1,3 +1,8 @@
+V1.9.1 — December 7, 2026
+
+Improvements
+- Added Effingham (EF3) and Louisville (EF1), Illinois, with verified funnel photos and NWS DAT paths. The archive has 118 events, 88 with surveyed geometry. The new paths are eligible for Daily scoring beginning December 8.
+
 V1.9 — December 7, 2026
 
 New features

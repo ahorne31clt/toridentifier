@@ -1,5 +1,9 @@
 # Tornado Guesser
 
+## v1.9.1 — Two more surveyed tornadoes · December 7, 2026
+
+Added funnel photos and official NWS DAT paths for Effingham, Illinois (June 17, EF3) and Louisville, Illinois (June 21, EF1). The archive has 118 photos and 88 surveyed paths or footprints. The new paths are eligible for Daily scoring beginning December 8. Saved scores and replays retain their original results.
+
 ## v1.9 — Friend challenges and endless practice · December 7, 2026
 
 New features

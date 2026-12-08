@@ -33,11 +33,14 @@ test('New track geometry starts on the next Daily challenge while other modes ca
  assert.ok(scoreGuess({...e,track:dailyTrack(track,'2026-11-27')},point,null).miles>1,'today retains original reference-point scoring');
 });
 
-test('The 1.9 photo additions score against their own EF1 surveys', () => {
- for (const [id, objectId] of [['funnel-983eba698ce2', 2837975], ['funnel-0e97a68c2f70', 2758913]]) {
+test('The 1.9 photo additions score against their own NWS surveys', () => {
+ for (const [id, objectId, rating] of [
+  ['funnel-983eba698ce2', 2837975, 'EF1'], ['funnel-0e97a68c2f70', 2758913, 'EF1'],
+  ['funnel-eb82fb8d46a0', 2742796, 'EF3'], ['funnel-c70c4ac86afd', 2742898, 'EF1'],
+ ]) {
   const event = events.find(event => event.id === id);
   const track = tracks[id];
-  assert.equal(event.rating, 'EF1');
+  assert.equal(event.rating, rating);
   assert.equal(track.features[0].objectId, objectId);
   assert.equal(track.features[0].rating, event.rating);
   assert.ok(trackPaths(track)[0].length > 2);
