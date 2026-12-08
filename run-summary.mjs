@@ -1,5 +1,6 @@
 import {setupRunShare} from './run-share.mjs?v=1.8.8';
 import {playerRank} from './scoring.mjs';
+import {challengeLink} from './challenge.mjs?v=1.9';
 export function distanceRunStats(rounds) {
   const miles=rounds.map(r=>r.miles);
   if(!miles.length||miles.some(n=>!Number.isFinite(n)||n<0))throw new Error('A complete scored run is required.');
@@ -22,11 +23,16 @@ export function setupRunSummary({onHome,onAgain,canLeave=()=>true,onShareDaily=(
   share.addEventListener('click',()=>{if(!current)return;if(current.mode==='daily'){if(!onShareDaily()){el('run-summary-status').textContent='Save your Daily Challenge score to share its spoiler-free result.';el('run-summary-status').hidden=false;}}else sharing.open({...current,username:getShareUsername(current.mode)||current.username});});
   function restoreControls(){for(const {control,parent,next} of [...moved].reverse())parent.insertBefore(control,next?.parentNode===parent?next:null);moved=[];}
   function close(){el('run-summary-screen').hidden=true;restoreControls();}
-  function show({mode,title,rounds,controls=[],note='',username=''}) {
-    restoreControls();current={mode,title,rounds,username};share.textContent=mode==='daily'?'Share Daily result':'Share rundown';
+  function show({mode,title,rounds,controls=[],note='',username='',special=null,rematches=false}) {
+    restoreControls();current={mode,title,rounds,username,special};share.textContent=mode==='daily'?'Share Daily result':'Share rundown';
+    current.link=rematches ? challengeLink(location.href,mode,rounds.map(round=>round.id)) : null;
+    el('run-challenge-option').hidden=!current.link;
+    el('run-summary-rematch').hidden=!current.link;
+    el('run-challenge-link').hidden=true;
+    el('run-summary-title').textContent=special==='challenge'?'Challenge complete.':'Your chase, complete.';
     for(const id of ['home-screen','play-screen','rating-screen','grade-details','round-summary'])el(id).hidden=true;
     el('run-summary-screen').hidden=false;
-    document.body.dataset.gameMode=mode;
+    document.body.dataset.gameMode=special?'challenge':mode;
     el('run-summary-mode').textContent=title;
     el('run-summary-caption').textContent=rounds.length+' storms. Here’s how you did.';
     el('run-summary-round-count').textContent=rounds.length+' completed rounds';
@@ -49,10 +55,23 @@ export function setupRunSummary({onHome,onAgain,canLeave=()=>true,onShareDaily=(
       row.append(node('span',String(index+1).padStart(2,'0')),photo,text,value);el('run-summary-rounds').append(row);
     });
     for(const control of controls){moved.push({control,parent:control.parentNode,next:control.nextSibling});el('run-summary-save-controls').append(control);}
-    el('run-summary-again').hidden=mode==='daily';
+    el('run-summary-again').hidden=mode==='daily'||Boolean(special);
     el('run-summary-status').textContent=note;el('run-summary-status').hidden=!note;
     el('run-summary-title').focus();window.scrollTo({top:0,behavior:'instant'});
   }
+  el('run-summary-challenge').addEventListener('click',async()=>{
+    if(!current?.link)return;
+    const link=current.link;
+    const field=el('run-challenge-url');
+    el('run-challenge-link').hidden=false;
+    field.value=link;
+    try{
+      await navigator.clipboard.writeText(link);
+      if(current?.link===link)el('run-challenge-status').textContent='Link copied. Send it to a friend.';
+    }catch{
+      if(current?.link===link){field.focus();field.select();el('run-challenge-status').textContent='Copy this link to share your challenge.';}
+    }
+  });
   el('run-summary-home').addEventListener('click',()=>{if(!canLeave())return;close();onHome();});
   el('run-summary-again').addEventListener('click',()=>{if(!canLeave())return;const mode=current.mode;close();onAgain(mode);});
   el('run-summary-copy').addEventListener('click',async()=>{

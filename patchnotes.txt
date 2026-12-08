@@ -1,3 +1,13 @@
+V1.9 — December 7, 2026
+
+New features
+- Copy a friend challenge from the rundown for any five-photo arcade run, including EF Rating. The shared link opens the same photos in order. Friend challenges are unranked.
+- Practice your most-missed tornadoes in an endless, unranked location mode. The personal leaderboard shows miss counts, worst grades, and farthest guesses.
+
+Improvements
+- See a distance label on the guess-to-answer line, clearer surveyed-footprint scoring, and a short A-grade celebration that respects reduced motion.
+- Added two 2026 funnel photos with official NWS DAT tracks: Ada, Oklahoma (EF1), and northwest of Bruceville, Indiana (EF1). The archive now has 116 events and 86 surveyed paths or footprints. New paths become eligible for Daily scoring December 8. Saved scores and replay snapshots retain their original results.
+
 V1.8.10 — November 29, 2026
 Improvements
 - Added five recovered detailed NWS surveys: Joplin (2011), Jarrell (1997), Roanoke (2004), Pilger (2014), and Katie–Wynnewood (2016). Coverage is now 84 of 114 cases.

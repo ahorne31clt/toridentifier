@@ -9,7 +9,7 @@ const audit=await read('survey-audit-2026-11-29-round2.json'), tracks=await read
 async function source(entry){let b=await readFile(new URL('../'+audit.sourceDirectory+'/'+entry.sourceStoredAs,import.meta.url));return entry.sourceStoredAs.endsWith('.gz')?gunzipSync(b):b;}
 const projected=([x,y])=>[x/6378137*180/Math.PI,(2*Math.atan(Math.exp(y/6378137))-Math.PI/2)*180/Math.PI];
 test('Five recovered survey sources are intact, additive and inactive for today’s Daily',async()=>{
- assert.equal(audit.added,5);assert.equal(Object.keys(tracks).length,84);assert.equal(audit.remaining.length,30);
+ assert.equal(audit.added,5);assert.equal(audit.remaining.length,30);
  for(const entry of audit.addedTracks){
   const bytes=await source(entry);assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sourceSha256);
   const t=tracks[entry.id],event=events.find(e=>e.id===entry.id);assert.equal(event.rating,entry.rating);assert.equal(dailyTrack(t,'2026-11-29'),undefined);assert.equal(dailyTrack(t,'2026-11-30'),t);

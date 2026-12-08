@@ -10,11 +10,11 @@ export function setupRatingGame({getCatalog,guess,saveScore,onHome,onComplete,on
   el('rating-hint').addEventListener('click',()=>{const hints=hintDeck[deck[round]?.id]||[];if(revealed)return;const text=hints[hintIndex++];el('rating-hint-text').textContent=text||'No more hints for this photo.';el('rating-hint-text').hidden=false;el('rating-hint').disabled=hintIndex>=hints.length;});
   let deck=[],round=0,records=[],selected=null,ready=false,revealed=false,loading=false,saving=false,complete=false;
   function showMessage(id,message=''){el(id).textContent=message;el(id).hidden=!message;}
-  async function start(){
+  async function start(lineup){
     if(loading)return;loading=true;
     try{
-      const pool=await getCatalog();if(pool.length<5)throw new Error('At least five rated photos are needed.');
-      const shuffled=[...pool];for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+      const pool=lineup||await getCatalog();if(!pool.length||(!lineup&&pool.length<5))throw new Error('At least five rated photos are needed.');
+      const shuffled=[...pool];for(let i=lineup?0:shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
       deck=shuffled.slice(0,5);records=[];round=0;complete=false;
       el('rating-save-form').hidden=true;el('rating-gamertag').disabled=false;el('rating-save-form').querySelector('button').disabled=false;showMessage('rating-save-status');
       onShow();loadRound();
@@ -22,7 +22,8 @@ export function setupRatingGame({getCatalog,guess,saveScore,onHome,onComplete,on
   }
   function loadRound(){
     const event=deck[round];hintIndex=0;el('rating-hint').disabled=false;el('rating-hint-text').hidden=true;selected=null;ready=false;revealed=false;
-    el('rating-round-count').textContent='Photo '+(round+1)+' of 5';el('rating-running-score').textContent=records.reduce((s,r)=>s+r.points,0)+' / 25 points';
+    el('rating-intro-copy').textContent = `Choose the recorded rating for each photo. Up to ${deck.length * 5} points.`;
+    el('rating-round-count').textContent='Photo '+(round+1)+' of '+deck.length;el('rating-running-score').textContent=records.reduce((s,r)=>s+r.points,0)+' / '+deck.length*5+' points';
     el('rating-guess-form').hidden=false;el('rating-reveal').hidden=true;el('rating-next').hidden=true;el('rating-lock').disabled=true;el('rating-full-photo').disabled=true;el('rating-photo').hidden=true;
     const historic=event.ratingScale==='F'||/^F[0-5]$/.test(event.rating||'');const choices=historic?['F0','F1','F2','F3','F4','F5']:['EFU','EF0','EF1','EF2','EF3','EF4','EF5'];
     el('rating-question').textContent='What was its recorded '+(historic?'F':'EF')+' rating?';
@@ -41,7 +42,7 @@ export function setupRatingGame({getCatalog,guess,saveScore,onHome,onComplete,on
       if(!event||![0,1,3,5].includes(points))throw new Error('The rating could not be checked. Try again.');
       revealed=true;
       records.push({id:event.id,name:event.name,eventDate:event.date,rating:event.rating,image:event.image,guess:normalized(response.guess||selected),points});
-      el('rating-running-score').textContent=records.reduce((s,r)=>s+r.points,0)+' / 25 points';
+      el('rating-running-score').textContent=records.reduce((s,r)=>s+r.points,0)+' / '+deck.length*5+' points';
       el('rating-verdict').textContent=points===5?'Exact match':points===3?'One level away':points===1?'Two levels away':'Not this time';
       el('rating-event-name').textContent=event.name;
       el('rating-event-date').textContent=new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(event.date+'T12:00:00Z'));
@@ -49,10 +50,10 @@ export function setupRatingGame({getCatalog,guess,saveScore,onHome,onComplete,on
       el('rating-explanation').textContent=points===5?'You recognized the event and its recorded rating.':'You chose '+normalized(selected)+'. Its recorded rating was '+normalized(event.rating)+'. Funnel size and shape alone do not reliably indicate the damage rating.';
       el('rating-event-source').href=event.source;el('rating-photo-source').href=event.photoSource||event.image;
       el('rating-photo-credit').textContent=(event.photoCredit?'Photo: '+event.photoCredit+'. ':'')+(event.photoLicense||'')+(event.photoEdit?' · '+event.photoEdit:'');
-      el('rating-guess-form').hidden=true;el('rating-reveal').hidden=false;el('rating-next').hidden=false;el('rating-next').textContent=round===4?'View run rundown':'Next photo';el('rating-next').focus();
+      el('rating-guess-form').hidden=true;el('rating-reveal').hidden=false;el('rating-next').hidden=false;el('rating-next').textContent=round===deck.length-1?'View run rundown':'Next photo';el('rating-next').focus();
     }catch(error){showMessage('rating-status',error.message);el('rating-lock').disabled=false;}finally{loading=false;}
   });
-  el('rating-next').addEventListener('click',()=>{if(!revealed)return;if(round===4){complete=true;el('rating-save-form').hidden=false;onComplete(records,[el('rating-save-form')]);}else{round++;loadRound();}});
+  el('rating-next').addEventListener('click',()=>{if(!revealed)return;if(round===deck.length-1){complete=true;el('rating-save-form').hidden=false;onComplete(records,[el('rating-save-form')]);}else{round++;loadRound();}});
   el('rating-home').addEventListener('click',()=>{if(!loading)onHome();});
   el('rating-full-photo').addEventListener('click',()=>{el('full-photo-image').src=el('rating-photo').currentSrc;el('photo-dialog').showModal();});
   el('rating-save-form').addEventListener('submit',async e=>{

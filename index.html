@@ -84,11 +84,12 @@
   <link rel="stylesheet" href="./ui.css?v=1.8-brand2">
 
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script type="module" src="./game.mjs?v=1.8.6"></script>
+  <script type="module" src="./game.mjs?v=1.9"></script>
   <script type="module" src="./pressure-field.mjs"></script>
 <link rel="stylesheet" href="./design-preview.css?v=1.8-brand2">
 <link rel="stylesheet" href="./daily-player.css?v=1.8.7">
 <link rel="stylesheet" href="./leaderboard.css?v=1.8.3">
+<link rel="stylesheet" href="./challenge.css?v=1.9">
 </head>
 <body>
   <header class="masthead">
@@ -112,7 +113,9 @@
 
         <div class="release-row">
         <details class="release-notes">
-<summary><strong>Tornado Guesser v1.8.10</strong><span>What’s New · More recovered surveys · November 29, 2026</span></summary>
+<summary><strong>Tornado Guesser v1.9</strong><span>What’s New · Friend Challenges and endless practice</span></summary>
+<p>New features · v1.9</p><ul><li>Share the same five photos with a friend from any completed five-photo mode except Daily.</li><li>Retry your most-missed tornadoes in endless practice. Your personal leaderboard shows miss counts, worst grades, and farthest guesses.</li></ul>
+<p>Improvements</p><ul><li>See your guess, the surveyed path or footprint, and the distance to the scoring point on the reveal map. An A earns a short confetti burst.</li><li>Two new 2026 tornado photos with official NWS DAT paths bring the archive to 116 events, 86 with surveyed geometry.</li></ul>
 <p>Improvements · v1.8.10</p><ul><li><strong>Five more recovered NWS surveys:</strong> Joplin, Jarrell, Roanoke, Pilger, and Katie–Wynnewood now use published survey geometry. Coverage reaches 84 of 114 cases.</li><li><strong>Detailed damage footprints:</strong> Pilger and Katie use their original surveyed areas. Pilger’s eastern twin and neighboring tornadoes remain separate. New geometry enters the Daily Challenge on November 30; saved scores and today’s scoring are preserved.</li></ul><p>Improvements carried forward · v1.8.9</p><ul><li><strong>13 more detailed NWS surveys:</strong> 79 of 114 tornadoes now have verified survey geometry. New tracks include Siren, Henryville, Millbury, Bellemont, Dunlap–Midway, and Russiaville–Kokomo. Original survey footprints cover Kalamazoo, Xenia, the 1999 Anadarko and Bridge Creek–Moore cases, and three May 24, 2011 Oklahoma tornadoes.</li><li><strong>Survey footprints:</strong> Gold areas show the published damage footprint. Guesses inside the mapped damage area score zero distance; guesses outside use the nearest boundary. Historic F ratings are preserved. New geometry starts with the November 30 Daily Challenge.</li></ul><p>Bug fixes carried forward · v1.8.8</p><ul><li><strong>Easier mobile image sharing:</strong> Share Daily results, rundowns, and player stats as an image without an extra text attachment. On iPhone, use Share image → Save Image for Photos; PNG downloads save to Files. Updated iOS builds also include a direct Save to Photos button.</li></ul><p>Improvements carried forward · v1.8.7</p><ul><li><strong>Share player stats:</strong> Create a branded stats card from Account or Daily player history with your lifetime Daily average, EF player rating, overall rank, days played and personal best. Share the image, download a PNG, or copy your stats. No tornado names or guesses are included.</li></ul><p>Bug fixes carried forward · v1.8.6</p><ul><li><strong>Transparent share branding:</strong> the tornado logo and its original italic wordmark blend directly into Daily and run rundown cards, without a dark square behind the logo. Link previews use the transparent PNG too.</li></ul>
 <p>Survey data improvements · v1.8.5</p>
 <ul><li><strong>Two more official NWS survey tracks:</strong> El Reno (2013) and Hackleburg–Phil Campbell (2011), sourced from NWS archives with their own attribution. Coverage is now 66 of 114 events: 64 DAT matches plus two archived NWS surveys.</li><li><strong>Daily consistency:</strong> the two added surveys enter Daily scoring November 28. Saved scores and replays retain their original results.</li></ul>
@@ -156,6 +159,11 @@
             <p class="daily-board-note">Average of the returned ranked players’ best runs. Lower miles means closer guesses.</p>
           </aside>
         </div>
+        <section id="friend-challenge" class="friend-challenge panel" aria-labelledby="friend-challenge-title" hidden>
+          <div><p class="eyebrow">Friend challenge</p><h2 id="friend-challenge-title">The same five photos. Your turn.</h2>
+          <p id="friend-challenge-info"></p></div>
+          <button id="friend-challenge-start" class="button challenge-button" type="button">Play challenge</button>
+        </section>
         <div class="collection-heading"><h2>Pick a different challenge</h2><span>Five photos per run</span></div>
         <div class="mode-grid">
           <section class="mode-card" data-mode="all" aria-labelledby="photo-mode-title">
@@ -191,6 +199,18 @@
             <button class="button primary" type="button" data-play-mode="rating">Guess the EF Rating</button>
           </section>
         </div>
+
+        <section class="mode-card practice-card" data-mode="practice" id="practice-card" aria-labelledby="practice-title" hidden>
+          <div>
+            <p class="mode-kicker">Endless practice</p>
+            <h2 id="practice-title">Retry Your Misses</h2>
+            <p>Replay the tornadoes you’ve missed most, starting with your toughest guesses.</p>
+          </div>
+          <div class="practice-actions">
+            <button class="button primary" type="button" id="practice-start">Start practice</button>
+            <button class="button outline" type="button" id="practice-board-open" aria-haspopup="dialog">View worst tornadoes</button>
+          </div>
+        </section>
 
         <p class="mode-switch-note">Location modes have separate distance leaderboards. EF Rating scores have their own points leaderboard.</p>
         <p id="home-status" class="message" role="status" hidden></p>
@@ -297,6 +317,7 @@
                 <span id="distance-label" class="eyebrow">Distance off</span>
                 <strong id="distance"></strong>
               </div>
+              <p id="reveal-detail" class="reveal-detail"></p>
               <p id="date-result" hidden></p>
             </div>
 
@@ -322,7 +343,7 @@
 
 
     <section id="rating-screen" aria-labelledby="rating-title" hidden>
-      <div class="intro"><div><p class="eyebrow">Guess the EF Rating</p><h1 id="rating-title" tabindex="-1">Know the storm?</h1><p class="intro-copy">Choose its recorded rating. Five photos, up to 25 points.</p></div><div class="play-options"><button class="button outline" id="rating-home" type="button">Game modes</button></div></div>
+      <div class="intro"><div><p class="eyebrow" id="rating-mode-heading">Guess the EF Rating</p><h1 id="rating-title" tabindex="-1">Know the storm?</h1><p class="intro-copy" id="rating-intro-copy">Choose its recorded rating. Five photos, up to 25 points.</p></div><div class="play-options"><button class="button outline" id="rating-home" type="button">Game modes</button></div></div>
       <div class="board rating-board">
         <section class="panel photo-panel"><header class="panel-head"><h2>Tornado photo</h2><div class="photo-controls"><span id="rating-round-count"></span><button class="button outline" id="rating-full-photo" type="button" disabled>Full photo</button></div></header><div class="photo-frame"><img id="rating-photo" alt="Tornado photo for this round" hidden><p id="rating-photo-status" role="status">Loading photo…</p></div><div class="photo-foot"><p id="rating-photo-note">Look closely. Do you recognize this event?</p></div></section>
         <section class="panel rating-panel"><header class="panel-head"><h2>Your call</h2><span id="rating-running-score">0 / 25 points</span></header><form id="rating-guess-form"><h2 id="rating-question">What was its recorded EF rating?</h2><fieldset id="rating-options"><legend class="sr-only">Choose the recorded tornado rating</legend></fieldset><p class="rating-points-guide">Exact rating: <strong>5 points</strong> · One level away: <strong>3 points</strong> · Two levels away: <strong>1 point</strong> · EF-U: exact matches only.</p><p id="rating-scale-note" class="rating-learning-note">Appearance alone cannot establish a damage rating. This challenge tests event recognition.</p><div class="rating-hints"><button type="button" class="button outline" id="rating-hint">Reveal a hint</button><p id="rating-hint-text" class="hint" role="status" hidden></p></div><button class="button primary" id="rating-lock" disabled>Lock in rating</button></form>
@@ -337,6 +358,17 @@
       <div id="run-summary-stats" class="run-summary-stats"></div>
       <section class="panel run-summary-panel"><header class="panel-head"><h2>Your run rundown</h2><span id="run-summary-round-count"></span></header><div id="run-summary-rounds"></div></section>
       <div id="run-summary-save-controls"></div>
+      <section id="run-summary-rematch" class="run-summary-rematch panel" aria-label="Friend challenge" hidden>
+        <div id="run-challenge-option" class="rematch-option">
+          <div><strong>Challenge a friend</strong><p>Send the same five photos in the same order.</p></div>
+          <button class="button challenge-button" id="run-summary-challenge" type="button">Challenge</button>
+        </div>
+        <div id="run-challenge-link" class="challenge-link" hidden>
+          <label for="run-challenge-url">Challenge link</label>
+          <input id="run-challenge-url" readonly>
+          <p id="run-challenge-status" role="status"></p>
+        </div>
+      </section>
       <div class="run-summary-actions"><button class="button primary" id="run-summary-again" type="button">Play another run</button><button class="button outline" id="run-summary-home" type="button">Game modes</button><button class="button outline" id="run-summary-copy" type="button">Copy result</button></div><p id="run-summary-status" class="message" role="status" hidden></p>
     </section>
     <footer class="footer">
@@ -346,7 +378,7 @@
         <p>Grades use distance to the nearest point on the surveyed tornado track when available, or to the recorded event location. Date guesses receive separate feedback in days.</p>
       </details>
       <span id="round-summary" hidden>0 rounds played</span>
-      <p class="site-credit">Created by <strong>Christopher Horne</strong> and <strong>Blake Teer</strong> <span>UNC Charlotte · 2026</span> <span class="footer-version">v1.8.10</span></p>
+      <p class="site-credit">Created by <strong>Christopher Horne</strong> and <strong>Blake Teer</strong> <span>UNC Charlotte · 2026</span> <span class="footer-version">v1.9</span></p>
     </footer>
   </main>
 
@@ -403,6 +435,23 @@
       </div>
       <p id="daily-share-status" class="message" role="status"></p>
       <textarea id="daily-share-text" aria-label="Daily result text" rows="5" readonly hidden></textarea>
+    </div>
+  </dialog>
+
+  <dialog id="practice-board" aria-labelledby="practice-board-title">
+    <header class="panel-head">
+      <div>
+        <p class="eyebrow">Your practice leaderboard</p>
+        <h2 id="practice-board-title">Your Worst Tornadoes</h2>
+      </div>
+      <form method="dialog"><button class="button outline">Close</button></form>
+    </header>
+    <div class="dialog-body">
+      <p id="practice-board-status" role="status"></p>
+      <table id="practice-board-table" hidden>
+        <thead><tr><th scope="col">#</th><th scope="col">Tornado</th><th scope="col">Misses</th><th scope="col">Worst grade</th><th scope="col">Farthest guess</th></tr></thead>
+        <tbody></tbody>
+      </table>
     </div>
   </dialog>
 

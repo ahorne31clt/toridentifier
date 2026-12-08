@@ -1,5 +1,17 @@
 # Tornado Guesser
 
+## v1.9 — Friend challenges and endless practice · December 7, 2026
+
+New features
+- Copy a friend challenge from the rundown for any five-photo arcade run, including EF Rating. The shared link opens the same photos in order. Friend challenges are unranked.
+- Practice your most-missed tornadoes in an endless, unranked location mode using saved account rounds or browser history. View your miss count, worst grade, and farthest guess on a personal leaderboard.
+
+Improvements
+- See a distance label on the guess-to-answer line, clearer surveyed-footprint scoring, and a short A-grade celebration that respects reduced motion.
+- Added two 2026 funnel photos with verified NWS DAT paths. Ada, Oklahoma (December 5, EF1) and northwest of Bruceville, Indiana (August 12, EF1) bring the archive to 116 events, 86 with surveyed geometry. The new paths become eligible for Daily scoring December 8. Saved scores and replay snapshots retain their original results.
+
+The current Worker reads the expanded catalog and supports scoring the new paths. Updating the Worker adds stable event IDs to future saved account rounds. Practice can already match legacy rounds by unique event name.
+
 ## v1.8.10 — Five more recovered NWS surveys · November 29, 2026
 
 Added detailed survey geometry for Joplin, Jarrell, Roanoke, Pilger, and Katie–Wynnewood. Coverage is now **84/114**: 64 DAT line matches and 20 archived official NWS surveys, including two newly archived DAT damage polygons. These polygon records retain their original DAT identifiers as provenance, not fabricated line-track matches. Pilger's EF0 outline is the outer damage contour for the EF4 town-striking Tornado #2; the eastern twin is excluded. Original F-scale ratings are retained for Jarrell and Roanoke.

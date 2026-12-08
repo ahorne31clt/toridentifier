@@ -2149,5 +2149,42 @@
     "fatalities": 0,
     "injuries": 0,
     "coordinateSource": "https://www.spc.noaa.gov/wcm/data/2017_torn.csv"
+  },
+  {
+    "id": "funnel-983eba698ce2",
+    "image": "images/funnel-983eba698ce2.png",
+    "name": "Ada, Oklahoma",
+    "date": "2026-12-05",
+    "rating": "EF1",
+    "source": "https://www.weather.gov/oun/tornadodata-ok-2026",
+    "hints": [
+      "Look in the southern Great Plains.",
+      "This tornado occurred unusually late in the year."
+    ],
+    "photoCredit": "Wikiwillz",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Ada,_Oklahoma_tornado_12-5-2026.png",
+    "photoLicense": "CC BY-SA 4.0",
+    "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "lat": 34.780102,
+    "lng": -96.719361,
+    "clueType": "funnel"
+  },
+  {
+    "id": "funnel-0e97a68c2f70",
+    "image": "images/funnel-0e97a68c2f70.jpg",
+    "name": "Northwest of Bruceville, Indiana",
+    "date": "2026-08-12",
+    "rating": "EF1",
+    "source": "https://www.weather.gov/ind/aug122026floodsevere",
+    "hints": [
+      "Look in the lower Midwest near a state line formed by a river.",
+      "The tornado occurred in late summer."
+    ],
+    "photoCredit": "Lacey Kerns / security camera",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Security_camera_shot_of_an_EF1_tornado_near_Bruceville,_Indiana,_on_August_12,_2026.jpg",
+    "photoLicense": "Public domain (automated camera)",
+    "lat": 38.797382,
+    "lng": -87.436345,
+    "clueType": "funnel"
   }
 ]

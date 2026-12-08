@@ -1,8 +1,10 @@
 import {setupDailyReplay} from './daily-replay.mjs?v=1.8.9';
 import {setupDailyPlayer,playerCrown} from './daily-player.mjs?v=1.8.8';
 import {setupAccounts} from './accounts.mjs?v=1.8.7';
-import {setupRunSummary} from './run-summary.mjs?v=1.8.8';
-import {setupRatingGame, ratingPoints, ratingLeaderboard} from './rating-game.mjs?v=1.8';
+import {setupRunSummary} from './run-summary.mjs?v=1.9';
+import {readChallenge, celebrateGrade} from './challenge.mjs?v=1.9';
+import {rankPracticeMisses} from './practice.mjs?v=1.9';
+import {setupRatingGame, ratingPoints, ratingLeaderboard} from './rating-game.mjs?v=1.9';
 import {gameModes, modeCatalog} from './modes.mjs';
 import {playerRank, playerRankBands, gradeBands, roundsPerRun, scoreGuess, trackPaths, trackPolygons, validDate, dailyTrack} from './scoring.mjs?v=1.8.9';
 import {setupCitySearch} from './city-search.mjs';
@@ -33,9 +35,12 @@ const scoreNotes = {
 };
 let map, layers, deck = [], catalog = [], active, point, marker;
 let currentMode = 'all';
+let specialRun;
+const incomingChallenge = readChallenge(location.hash);
+const specialTitle = () => specialRun.kind === 'practice' ? 'Retry Your Misses' : 'Friend Challenge';
 let resetCitySearch;
-const playableCatalog = () => currentMode === 'daily' ?
-  daily.ids.map(id => catalog.find(event => event.id === id)) : modeCatalog(catalog, currentMode);
+const playableCatalog = () => specialRun?.events || (currentMode === 'daily' ?
+  daily.ids.map(id => catalog.find(event => event.id === id)) : modeCatalog(catalog, currentMode));
 let localRanked = false;
 const onlineArcade = () => isStatic && (arcadeHosts.has(location.hostname) || localRanked);
 const localReview = () => isStatic && ['127.0.0.1', 'localhost'].includes(location.hostname);
@@ -175,13 +180,13 @@ function buildMap() {
   resetCitySearch = setupCitySearch(map);
 }
 
-function addMarker(position, actual = false, label = 'Recorded location') {
+function addMarker(position, actual = false, label = actual ? 'Recorded location' : 'Your guess') {
   return window.L.marker(position, {
     icon: window.L.divIcon({className: actual ? 'target actual' : 'target', iconSize: [21, 21]}),
     keyboard: false,
     interactive: isRevealed,
     zIndexOffset: actual ? 10 : 0,
-  }).addTo(layers).bindTooltip(actual ? label : 'Your guess');
+  }).addTo(layers).bindTooltip(label);
 }
 
 function setTarget(position) {
@@ -235,7 +240,10 @@ function loadRound(restoreDaily = false) {
   if (!deck.length) {
     const pool = playableCatalog();
     const progress = currentMode === 'daily' && restoreDaily ? readDailyProgress() : null;
-    if (currentMode === 'daily') {
+    if (specialRun?.kind === 'practice') {
+      deck = [...pool];
+      if (deck.length > 1 && deck[0].id === active?.id) deck.push(deck.shift());
+    } else if (currentMode === 'daily') {
       arcadeRounds = progress?.rounds || [];
       dailySaved = Boolean(progress?.saved);
       dailyShareResult = progress?.share;
@@ -243,7 +251,7 @@ function loadRound(restoreDaily = false) {
       deck = pool.slice(deckPosition);
       runId = progress?.runId || makeId();
     } else {
-      deck = selectRun();
+      deck = specialRun ? [...pool] : selectRun();
       deckPosition = 0;
       runId = makeId();
       arcadeRounds = [];
@@ -266,7 +274,8 @@ function loadRound(restoreDaily = false) {
   map.setView(...defaultView, {animate: false});
   el('map').parentElement.classList.remove('revealed');
   el('map-state').textContent = 'Click map to place target';
-  el('round-count').textContent = 'Photo ' + deckPosition + ' of ' + roundsPerRun(playableCatalog().length);
+  el('round-count').textContent = 'Photo ' + deckPosition +
+    (specialRun?.kind === 'practice' ? ' · Endless practice' : ' of ' + roundsPerRun(playableCatalog().length));
   el('next-round').textContent = 'Next photo';
   el('submit-guess').hidden = false;
   el('submit-guess').disabled = true;
@@ -321,19 +330,30 @@ function renderResult({event, record, point: guess}) {
   const paths = trackPaths(event.track).map(path => path.map(([lng, lat]) => [lat, lng]));
   const polygons = trackPolygons(event.track).map(polygon => polygon.map(ring => ring.map(([lng,lat])=>[lat,lng])));
   const hasTrack = Boolean(record.reference && paths.length);
+  const inside = hasTrack && polygons.length > 0 && record.miles === 0;
+  const scoreLabel = inside ? 'Inside surveyed damage area' :
+    hasTrack ? (polygons.length ? 'Nearest point on damage boundary' : 'Nearest point on surveyed track') :
+    'Recorded event location';
+  const bounds = window.L.latLngBounds([target, actual]);
   if (hasTrack) {
     const track = (polygons.length ? window.L.polygon(polygons, {fillOpacity:0.15, color:'#e5ba79',weight:3,interactive:false}).addTo(layers) : window.L.polyline(paths, {
       color: '#e5ba79', weight: 5, opacity: 0.95, interactive: false, className: 'survey-track',
     }).addTo(layers));
+    bounds.extend(track.getBounds());
     el('zoom-track').hidden = false;
     el('zoom-track').onclick = () => map.fitBounds(track.getBounds(), {padding: [30, 30], maxZoom: 13});
   }
   el('center-target').hidden = true;
-  window.L.polyline([target, actual], {color: '#f38b86', weight: 2, dashArray: '5 6', interactive: false}).addTo(layers);
-  addMarker(target);
-  addMarker(actual, true, hasTrack ? (polygons.length ? 'Nearest point in surveyed damage area' : 'Nearest point on surveyed track') : 'Recorded location');
-  const bounds = window.L.latLngBounds([target, actual]);
-  if (hasTrack) paths.forEach(path => path.forEach(vertex => bounds.extend(vertex)));
+  if (!inside && record.miles > 0) {
+    const connector = window.L.polyline([target, actual], {
+      color: '#f38b86', weight: 3, dashArray: '5 6', interactive: false,
+    }).addTo(layers);
+    connector.bindTooltip(milesText(record.miles), {
+      permanent: true, direction: 'center', className: 'score-distance-tag',
+    });
+  }
+  if (!inside) addMarker(actual, true, scoreLabel);
+  addMarker(target, false, inside ? scoreLabel : 'Your guess');
   map.fitBounds(bounds, {padding: [35, 50], maxZoom: 11, animate: false});
   el('map').parentElement.classList.add('revealed');
   el('map-state').textContent = hasTrack ? (polygons.length ? 'Red guess · Gold survey area' : 'Red guess · Gold track') : 'Red guess · Gold event';
@@ -355,7 +375,8 @@ function renderResult({event, record, point: guess}) {
   showMessage('photo-edit', event.photoEdit);
   el('grade').textContent = record.grade;
   el('grade').dataset.grade = record.grade;
-  el('distance-label').textContent = hasTrack ? 'Distance to track' : 'Distance to event';
+  el('distance-label').textContent = hasTrack ? (polygons.length ? 'Distance to damage area' : 'Distance to track') : 'Distance to event';
+  el('reveal-detail').textContent = scoreLabel;
   el('distance').textContent = milesText(record.miles);
   const days = record.dateError;
   showMessage('date-result', days === null ? '' : days === 0 ? 'You got the date exactly right.' :
@@ -381,14 +402,14 @@ async function submit(event) {
   try {
     let result;
     if (isStatic) {
-      const record = {name: active.name, ...scoreGuess(active, point, date), playedAt: new Date().toISOString()};
+      const record = {id: active.id, name: active.name, ...scoreGuess(active, point, date), playedAt: new Date().toISOString()};
       result = {event: active, point, record, profile: null};
     } else {
       result = await api('guess', {id: active.id, point, date, roundId, runId, mode: currentMode});
       if (!result) throw new Error('The game server is unavailable. Try again.');
     }
     if (result.profile) signedIn = result.profile;
-    else {
+    else if (!specialRun) {
       if(!accounts.available)signedIn = {username: null, history: [], total: 0};
       guest = {history: [result.record, ...guest.history].slice(0, 50), total: guest.total + 1};
       try {
@@ -397,9 +418,10 @@ async function submit(event) {
         showMessage('game-status', 'Your browser could not save the guest score.');
       }
     }
-    markPhotoSeen(result.event.id);
+    if (!specialRun) markPhotoSeen(result.event.id);
     renderResult(result);
-    recordArcadeRound(result);
+    if (result.record.grade === 'A') celebrateGrade(el('result'));
+    if (specialRun?.kind !== 'practice') recordArcadeRound(result);
     playScoreSound(result.record.grade);
     renderProfile();
   } catch (error) {
@@ -440,7 +462,12 @@ function writeDailyProgress() {
 }
 
 function showArcadeResult() {
-  if (arcadeRounds.length !== roundsPerRun(playableCatalog().length) || (onlineArcade() && arcadeRounds.length < 5)) return;
+  if (arcadeRounds.length !== roundsPerRun(playableCatalog().length)) return;
+  if (specialRun) {
+    el('next-round').textContent = 'View run rundown';
+    return;
+  }
+  if (onlineArcade() && arcadeRounds.length < 5) return;
   const mean = arcadeRounds.reduce((sum, round) => sum + round.miles, 0) / arcadeRounds.length;
   arcadeAverage = Math.round(mean * 10) / 10;
   el('arcade-run-score').textContent = 'Run average · ' + milesText(arcadeAverage) + ' · Player rank ' + playerRank(arcadeAverage);
@@ -588,6 +615,7 @@ const dailyPlayer = setupDailyPlayer({
   request: (username,before) => {const url=new URL('./daily-player',arcadeUrl);url.searchParams.set('gamertag',username);if(before)url.searchParams.set('before',before);return workerRequest(url,undefined,null);}
 });
 function renderProfile() {
+  if (el('practice-board').open) renderPracticeBoard();
   if(accounts.available){
     accounts.render(signedIn);
     if(!signedIn.username&&guest.history.length){
@@ -805,7 +833,7 @@ el('account-form').addEventListener('submit', event => {
 });
 el('sign-out').addEventListener('click', () => { if(!accounts.available)updateAccount('logout', {}); });
 el('leaderboard-button').addEventListener('click', () => {
-  el('leaderboard-game-mode').value = currentMode;
+  el('leaderboard-game-mode').value = specialRun ? 'all' : currentMode;
   el('leaderboard-dialog').showModal();
   loadLeaderboard();
 });
@@ -884,7 +912,7 @@ el('daily-lookup-share').addEventListener('click', () => {
 });
 
 el('next-round').addEventListener('click', () => {
-  if (arcadeRounds.length === roundsPerRun(playableCatalog().length)) {
+  if (specialRun?.kind !== 'practice' && arcadeRounds.length === roundsPerRun(playableCatalog().length)) {
     showCurrentRunSummary();
     return;
   }
@@ -899,7 +927,7 @@ async function loadArchive() {
     if (!catalog) {
       isStatic = true;
       const [response, trackResponse] = await Promise.all([
-        fetch('./tornadoes.json'), fetch('./dat-tracks.json?v=1.8.10'),
+        fetch('./tornadoes.json'), fetch('./dat-tracks.json?v=1.9'),
       ]);
       if (!response.ok) throw new Error('The archive could not load. Reload to try again.');
       if (!trackResponse.ok) throw new Error('The survey tracks could not load. Reload to try again.');
@@ -915,10 +943,20 @@ async function loadArchive() {
     if(onlineArcade()){accounts.activate();accounts.refresh().catch(error=>showMessage('account-message',error.message));}
     if (!Array.isArray(catalog) || !catalog.length) throw new Error('The archive has no playable photos.');
     el('daily-card').hidden = !dailyEnabled();
+    el('practice-card').hidden = !isStatic;
     el('daily-feature-row').hidden = !dailyEnabled();
     el('leaderboard-game-mode').querySelector('[value="daily"]').hidden = !dailyEnabled();
     if (dailyEnabled()) refreshDailyBoard();
     const ids = new Set(catalog.map(event => event.id));
+    if (incomingChallenge) {
+      const ready = isStatic && !incomingChallenge.invalid &&
+        incomingChallenge.ids.every(id => ids.has(id));
+      el('friend-challenge').hidden = false;
+      el('friend-challenge-start').hidden = !ready;
+      el('friend-challenge-info').textContent = ready ?
+        modeTitles[incomingChallenge.mode] + ' · Five photos · Unranked' :
+        'This challenge is unavailable. You can still choose a game below.';
+    }
     seenPhotos = new Set([...seenPhotos].filter(id => ids.has(id)));
     lastId = [...seenPhotos].at(-1);
     for (const mode of Object.keys(gameModes)) {
@@ -948,7 +986,95 @@ function showPlayScreen(playing) {
   el('rating-screen').hidden = true;
   el('home-screen').hidden = playing;
   for (const id of ['play-screen', 'grade-details', 'round-summary']) el(id).hidden = !playing;
+  el('modes-button').textContent = specialRun?.kind === 'practice' ? 'End practice' : 'Game modes';
 }
+
+function personalPracticeMisses() {
+  const rounds = signedIn.username ? signedIn.history.flatMap(run => run.rounds || []) : guest.history;
+  return rankPracticeMisses(catalog, rounds);
+}
+
+function renderPracticeBoard() {
+  const misses = personalPracticeMisses();
+  const table = el('practice-board-table');
+  const body = table.tBodies[0];
+  table.hidden = !misses.length;
+  body.replaceChildren();
+  showMessage('practice-board-status', misses.length
+    ? 'Most misses first. A miss is any location guess graded below A.'
+    : 'Your missed tornadoes will appear here after you get a location grade below A.');
+  for (const [index, miss] of misses.entries()) {
+    const row = body.insertRow();
+    row.insertCell().textContent = index + 1;
+    const name = document.createElement('th');
+    name.scope = 'row';
+    name.textContent = miss.event.name;
+    row.append(name);
+    row.insertCell().textContent = miss.count;
+    const badge = document.createElement('span');
+    badge.className = 'run-summary-grade';
+    badge.dataset.grade = miss.worstGrade;
+    badge.textContent = miss.worstGrade;
+    row.insertCell().append(badge);
+    row.insertCell().textContent = miss.farthestMiles === null ? '—' : milesText(miss.farthestMiles);
+  }
+}
+
+el('practice-board-open').addEventListener('click', () => {
+  renderPracticeBoard();
+  el('practice-board').showModal();
+});
+
+async function startSpecialRun(kind, mode, ids = []) {
+  if (isSubmitting || isSavingScore || isChoosingMode || ratingGame.isBusy()) return;
+  isChoosingMode = true;
+  try {
+    if (!await prepareArchive() || !isStatic) return;
+    const byId = new Map(catalog.map(event => [event.id, event]));
+    const practice = kind === 'practice';
+    if (practice && accounts.available && accounts.token) await accounts.refresh();
+    const events = practice
+      ? personalPracticeMisses().map(({event}) => event)
+      : ids.map(id => byId.get(id));
+    if (!events.length) throw new Error('Finish some location rounds with grades below A to unlock practice.');
+    if (events.some(event => !event || (mode === 'rating' && !/^(?:EF|F)[0-5U]$/.test(event.rating)))) {
+      throw new Error('The photos for this run are unavailable.');
+    }
+    currentMode = mode === 'daily' ? 'all' : mode;
+    specialRun = {kind, events};
+    active = null;
+    deck = [];
+    if (practice) {
+      deckPosition = 0;
+      arcadeRounds = [];
+    }
+    arcadeAverage = null;
+    document.body.dataset.gameMode = 'challenge';
+    if (currentMode === 'rating') {
+      await ratingGame.start(events);
+    } else {
+      showPlayScreen(true);
+      el('active-mode-title').textContent = specialTitle();
+      if (map) map.invalidateSize({pan: false});
+      else buildMap();
+      loadRound();
+      el('title').focus();
+    }
+    window.scrollTo({top: 0, behavior: 'instant'});
+  } catch (error) {
+    showHome();
+    showMessage('home-status', error.message);
+  } finally {
+    isChoosingMode = false;
+  }
+}
+
+el('friend-challenge-start').addEventListener('click', () => {
+  if (incomingChallenge && !incomingChallenge.invalid) {
+    startSpecialRun('challenge', incomingChallenge.mode, incomingChallenge.ids);
+  }
+});
+el('practice-start').addEventListener('click', () => startSpecialRun('practice', 'all'));
 
 for (const button of document.querySelectorAll('[data-play-mode]')) {
   button.addEventListener('click', async () => {
@@ -959,8 +1085,11 @@ for (const button of document.querySelectorAll('[data-play-mode]')) {
     try {
       if (!await prepareArchive()) return;
       const mode = button.dataset.playMode;
+      const wasSpecial = Boolean(specialRun);
+      specialRun = null;
       if (mode === 'rating') {
-        const resume = currentMode === 'rating' && ratingGame.hasRun();
+        const resume = !wasSpecial && currentMode === 'rating' && ratingGame.hasRun();
+        for (const choice of document.querySelectorAll('[data-play-mode]')) choice.textContent = startLabels[choice.dataset.playMode];
         currentMode = 'rating';
         if (resume) ratingGame.resume();
         else await ratingGame.start();
@@ -979,7 +1108,7 @@ for (const button of document.querySelectorAll('[data-play-mode]')) {
       } else if (!modeCatalog(catalog, mode).length) {
         throw new Error('No photos are available in this mode yet.');
       }
-      const startNew = !active || currentMode !== mode || (mode === 'daily' && daily.day !== previousDay);
+      const startNew = wasSpecial || !active || currentMode !== mode || (mode === 'daily' && daily.day !== previousDay);
       currentMode = mode;
       document.body.dataset.gameMode = mode;
       el('active-mode-title').textContent = modeTitles[mode];
@@ -1073,13 +1202,13 @@ async function refreshDailyBoard() {
 function showCurrentRunSummary() {
   const rounds = arcadeRounds.map(round => {
     const event = round.event || catalog.find(e => e.id === round.id) || {};
-    return {name: event.name || 'Tornado event', eventDate: event.date || '2000-01-01', rating: event.rating || '', image: event.image || '',
+    return {id: round.id, name: event.name || 'Tornado event', eventDate: event.date || '2000-01-01', rating: event.rating || '', image: event.image || '',
       miles: round.miles, grade: round.grade || gradeBands.find(([, max]) => round.miles <= max)[0], dateError: round.dateError};
   });
-  runSummary.show({mode: currentMode, title: modeTitles[currentMode], rounds, username:signedIn.username || el('arcade-gamertag').value.trim(),
-    controls: isStatic ? [el('arcade-score-form'), el('daily-share-open')] : [],
-    note: accounts.available&&signedIn.username ? 'Your completed run saves to your account and leaderboard automatically.' : !isStatic ? (signedIn.username ? 'Your completed rounds were saved to your account.' : 'Your guest rounds are saved on this browser.') : ''});
-  if(accounts.available&&signedIn.username&&arcadeAverage!==null&&!isSavingScore)el('arcade-score-form').requestSubmit();
+  runSummary.show({mode: currentMode, title: specialRun ? specialTitle() : modeTitles[currentMode], rounds, special: specialRun?.kind, rematches: isStatic, username:signedIn.username || el('arcade-gamertag').value.trim(),
+    controls: isStatic && !specialRun ? [el('arcade-score-form'), el('daily-share-open')] : [],
+    note: specialRun ? 'Unranked run.' : accounts.available&&signedIn.username ? 'Your completed run saves to your account and leaderboard automatically.' : !isStatic ? (signedIn.username ? 'Your completed rounds were saved to your account.' : 'Your guest rounds are saved on this browser.') : ''});
+  if(!specialRun&&accounts.available&&signedIn.username&&arcadeAverage!==null&&!isSavingScore)el('arcade-score-form').requestSubmit();
 }
 
 const runSummary = setupRunSummary({
@@ -1105,6 +1234,7 @@ const ratingGame = setupRatingGame({
     return await ratingCatalogRequest;
   },
   async guess(event, chosen) {
+    if (specialRun) return {event, points: ratingPoints(event.rating, chosen)};
     if (onlineArcade()) return await workerRequest(new URL('./rating/guess',arcadeUrl),{runId:onlineRatingRun,id:event.id,guess:chosen});
     if (isStatic) return {event, points: ratingPoints(event.rating, chosen)};
     return await api('rating/guess', {id: event.id, guess: chosen});
@@ -1119,12 +1249,13 @@ const ratingGame = setupRatingGame({
     if(signedIn.username){el('rating-gamertag').value=signedIn.username;el('rating-gamertag').readOnly=true;}
     showPlayScreen(false);
     el('home-screen').hidden = true; el('rating-screen').hidden = false;
-    document.body.dataset.gameMode = 'rating';
+    document.body.dataset.gameMode = specialRun ? 'challenge' : 'rating';
+    el('rating-mode-heading').textContent = specialRun ? specialTitle() + ' · EF Rating' : modeTitles.rating;
   },
   onComplete(rounds, controls) {
-    runSummary.show({mode: 'rating', title: modeTitles.rating, rounds, controls, username:signedIn.username || el('rating-gamertag').value.trim(),
-      note: signedIn.username&&accounts.available ? 'Your completed run saves to your account and leaderboard automatically.' : onlineArcade() ? 'Save this run to the shared EF Rating points leaderboard.' : 'EF Rating uses a separate points leaderboard on this browser.'});
-    if(accounts.available&&signedIn.username&&!el('rating-save-form').querySelector('button').disabled)el('rating-save-form').requestSubmit();
+    runSummary.show({mode: 'rating', title: specialRun ? specialTitle() : modeTitles.rating, rounds, controls: specialRun ? [] : controls, special: specialRun?.kind, rematches: isStatic, username:signedIn.username || el('rating-gamertag').value.trim(),
+      note: specialRun ? 'Unranked run.' : signedIn.username&&accounts.available ? 'Your completed run saves to your account and leaderboard automatically.' : onlineArcade() ? 'Save this run to the shared EF Rating points leaderboard.' : 'EF Rating uses a separate points leaderboard on this browser.'});
+    if(!specialRun&&accounts.available&&signedIn.username&&!el('rating-save-form').querySelector('button').disabled)el('rating-save-form').requestSubmit();
   },
 });
 el('daily-board-open').addEventListener('click', () => {
