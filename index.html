@@ -551,5 +551,63 @@
       <button type="button" class="button outline" id="ios-beta-continue" autofocus>Continue in browser</button>
     </div>
   </dialog>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <ul class="christmas-lights" id="christmas-lights" aria-hidden="true"></ul>
+  <script>
+    (() => {
+      const lightList = document.getElementById("christmas-lights");
+      function buildLights() {
+        lightList.innerHTML = "";
+        const count = Math.max(12, Math.floor(window.innerWidth / 48));
+        for (let i = 0; i < count; i++) {
+          lightList.appendChild(document.createElement("li"));
+        }
+      }
+      buildLights();
+      window.addEventListener("resize", buildLights);
+
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      const flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.8,
+        speed: Math.random() * 0.9 + 0.35,
+        drift: Math.random() * 0.5 - 0.25,
+      }));
+
+      function step() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(243, 240, 231, 0.72)";
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
+
+        for (const f of flakes) {
+          f.y += f.speed;
+          f.x += f.drift;
+          if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
+        }
+        requestAnimationFrame(step);
+      }
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        step();
+      }
+    })();
+  </script>
 <script type="module" src="./card-motion.mjs?v=1.8"></script></body>
 </html>
